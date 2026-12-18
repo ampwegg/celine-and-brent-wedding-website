@@ -399,14 +399,17 @@ section{
 }
 
 footer{padding:56px 20px;text-align:center;border-top:1px solid var(--line)}
-footer .script{font-size:58px}
+footer .script{
+  font-size:clamp(56px, 11vw, 76px);
+  line-height:1.15;
+}
 footer .amp{
   font-family:"Aniyah","Cormorant Garamond",Georgia,serif;
   font-style:italic;
   font-weight:400;
-  font-size:0.85em;
-  vertical-align:0.04em;
-  padding:0 0.08em;
+  font-size:0.48em;
+  vertical-align:0.16em;
+  padding:0 0.14em;
 }
 footer p{
   font-family:"Cinzel","Cormorant Garamond",serif;
@@ -415,10 +418,20 @@ footer p{
   letter-spacing:.2em;
   color:var(--muted);
   text-transform:uppercase;
+  margin:0;
+}
+footer .save-date{
+  margin-top:8px;
+}
+footer .footer-date{
+  margin-top:6px;
+  letter-spacing:.28em;
+  color:var(--gold-dark);
 }
 
 :root {
   --nav-height: 76px;
+  --section-vh: calc(100dvh - 76px);
 }
 
 html {
@@ -438,63 +451,71 @@ header[id] {
 
   .hero { padding: 28px 16px 36px; }
 
-  /* Fit each section cleanly within the mobile screen below the sticky nav */
+  /* Lock every section to the exact visible browser height below the sticky nav */
   section {
-    min-height: calc(100dvh - var(--nav-height));
+    min-height: var(--section-vh);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: clamp(20px, 3.5vh, 40px) 0;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Prevent double-thick borders between stacked sections */
+  section + section {
+    border-top: none;
   }
 
   .section-title {
-    font-size: clamp(34px, 7.5vw, 52px);
-    margin-bottom: 6px;
+    font-size: clamp(34px, 7.5vw, 50px);
+    margin-bottom: 4px;
   }
 
   .section-intro {
-    font-size: clamp(0.95rem, 3.6vw, 1.15rem);
-    margin-bottom: 16px;
-    line-height: 1.4;
+    font-size: clamp(0.92rem, 3.5vw, 1.1rem);
+    margin-bottom: 12px;
+    line-height: 1.35;
   }
 
-  /* Prevent tall graphics from overflowing off-screen */
+  /* Scale tall graphics so they fit comfortably inside the framed screen */
   .timeline-lockup img,
   .seamless-lockup img {
-    max-height: calc(68dvh - var(--nav-height));
+    max-height: calc(var(--section-vh) - 135px);
     width: auto;
     max-width: 100%;
     margin: 0 auto;
     object-fit: contain;
   }
 
-  /* Compact spacing for text-heavy sections on portrait phones */
-  .details-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
-  .detail { padding: 16px 14px; }
-  .detail .place { font-size: 1.35rem; margin: 8px 0; }
-  .detail p { font-size: 0.92rem; line-height: 1.4; margin: 4px 0 8px; }
+  /* Compact spacing for text-heavy sections so nothing spills past the bottom border */
+  .details-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+  .detail { padding: 14px 12px; }
+  .detail h3 { margin: 4px 0; font-size: 0.9rem; }
+  .detail .place { font-size: 1.25rem; margin: 6px 0; }
+  .detail p { font-size: 0.88rem; line-height: 1.35; margin: 4px 0 6px; }
+  .detail a { margin-top: 4px; font-size: 0.75rem; padding-bottom: 3px; }
 
-  .entourage-list { font-size: 0.74rem; letter-spacing: .06em; line-height: 1.32; }
-  .entourage-block { margin-bottom: 10px; }
+  .entourage-list { font-size: 0.7rem; letter-spacing: .05em; line-height: 1.26; }
+  .entourage-block { margin-bottom: 8px; }
   .entourage-pair { column-gap: 10px; }
 
-  .reminders-box { margin-top: 10px; padding: 14px 14px; }
-  .reminder-item { padding: 10px 0; }
-  .reminder-heading { font-size: 0.95rem; margin-bottom: 6px; gap: 8px; }
-  .reminder-icon { width: 26px; height: 26px; }
-  .reminders-box p { font-size: 0.85rem; line-height: 1.4; margin-bottom: 6px; }
+  .reminders-box { margin-top: 8px; padding: 12px 12px; }
+  .reminder-item { padding: 8px 0; }
+  .reminder-heading { font-size: 0.88rem; margin-bottom: 4px; gap: 8px; }
+  .reminder-icon { width: 22px; height: 22px; }
+  .reminders-box p { font-size: 0.78rem; line-height: 1.32; margin-bottom: 4px; }
 }
 
-/* Dynamic adjustments when rotated to Landscape */
 @media (max-width: 920px) and (orientation: landscape) {
   section {
-    min-height: calc(100dvh - var(--nav-height));
-    padding: 14px 0;
+    min-height: var(--section-vh);
+    padding: 12px 0;
   }
   .details-grid { grid-template-columns: 1fr 1fr; }
   .timeline-lockup img,
   .seamless-lockup img {
-    max-height: calc(64dvh - var(--nav-height));
+    max-height: calc(var(--section-vh) - 105px);
   }
 }
 </style>
@@ -770,44 +791,48 @@ header[id] {
 
 <footer>
   <div class="script">Celine <span class="amp">&amp;</span> Brent</div>
-  <p>01 · 23 · 2027 · Save The Date!</p>
+  <p class="save-date">Save The Date!</p>
+  <p class="footer-date">01 · 23 · 2027</p>
 </footer>
+
 
 <script>
 // 3:45 PM on January 23, 2027 in Manila (UTC+8) = 2027-01-23T07:45:00Z
 const target = Date.parse("2027-01-23T07:45:00Z");
-function tick() {
-  const diff = Math.max(0, target - Date.now());
-  const d = Math.floor(diff / 86400000),
-        h = Math.floor(diff % 86400000 / 3600000),
-        m = Math.floor(diff % 3600000 / 60000),
-        s = Math.floor(diff % 60000 / 1000);
-  document.getElementById("days").textContent = d;
-  document.getElementById("hours").textContent = String(h).padStart(2, "0");
-  document.getElementById("minutes").textContent = String(m).padStart(2, "0");
-  document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+function tick(){
+  const diff=Math.max(0,target-Date.now());
+  const d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+  document.getElementById("days").textContent=d;
+  document.getElementById("hours").textContent=String(h).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
 }
 tick();
-setInterval(tick, 1000);
+setInterval(tick,1000);
 
-// Exact border-line scroll alignment for mobile portrait & landscape
+// Exact top-to-bottom border viewport framing on mobile portrait & landscape
 const navEl = document.querySelector("nav");
-function syncNavHeight() {
-  const h = navEl ? Math.ceil(navEl.getBoundingClientRect().height) : 76;
-  document.documentElement.style.setProperty("--nav-height", h + "px");
-  return h;
+function syncViewportBounds() {
+  const navH = navEl ? Math.ceil(navEl.getBoundingClientRect().height) : 76;
+  const visibleH = Math.max(320, window.innerHeight - navH);
+  document.documentElement.style.setProperty("--nav-height", navH + "px");
+  document.documentElement.style.setProperty("--section-vh", visibleH + "px");
+  return navH;
 }
-syncNavHeight();
-window.addEventListener("resize", syncNavHeight);
-window.addEventListener("orientationchange", () => setTimeout(syncNavHeight, 150));
+syncViewportBounds();
+window.addEventListener("resize", syncViewportBounds);
+window.addEventListener("orientationchange", () => setTimeout(syncViewportBounds, 180));
 
 document.querySelectorAll('.navinner a[href^="#"]').forEach(link => {
   link.addEventListener("click", (e) => {
     const targetSection = document.querySelector(link.getAttribute("href"));
     if (!targetSection) return;
     e.preventDefault();
-    const offset = syncNavHeight();
-    const topPos = targetSection.getBoundingClientRect().top + window.scrollY - offset;
+    const offset = syncViewportBounds();
+    const topPos = Math.round(targetSection.getBoundingClientRect().top + window.scrollY - offset);
     window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
     history.pushState(null, "", link.getAttribute("href"));
   });
