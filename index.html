@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2eb">
+<title>Celine & Brent — January 23, 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* Local Aniyah font for the footer ampersand */
+@font-face{
+  font-family:"Aniyah";
+  src:url("Aniyah.woff2") format("woff2"),
+      url("Aniyah.ttf") format("truetype");
+  font-weight:normal;
+  font-style:normal;
+  font-display:swap;
+}
+
+:root{
+  --paper:#f5f2eb;
+  --paper2:#fbf9f5;
+  --gold:#9e8249;
+  --gold-dark:#7d6435;
+  --silver:#d9d8d4;
+  --ink:#3d3831;
+  --muted:#5f584e;
+  --line:#d5ccb9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:18px}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-weight:500;
+  line-height:1.6;
+  letter-spacing:.04em;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.2;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+  z-index:-1;
+}
+a{color:inherit}
+.wrap{width:min(1100px,calc(100% - 36px));margin:auto}
+.eyebrow{
+  font-family:"Cinzel","Cormorant Garamond",serif;
+  font-size:0.82rem;
+  font-weight:500;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.script{font-family:"Pinyon Script",cursive;color:var(--gold);font-weight:400}
+.serif{font-family:"Cormorant Garamond",serif}
+
+/* Account for sticky nav height when jumping to #id anchors */
+section[id],
+header[id]{
+  scroll-margin-top:76px;
+}
+
+/* Navigation */
+nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  padding:16px 12px;
+  background:rgba(245,242,235,0.95);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(6px);
+}
+.navinner{
+  display:flex;
+  justify-content:center;
+  gap:18px 26px;
+  flex-wrap:wrap;
+}
+.navinner a{
+  font-family:"Cinzel","Cormorant Garamond",serif;
+  text-decoration:none;
+  font-size:0.78rem;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink);
+  transition:.2s;
+}
+.navinner a:hover{color:var(--gold-dark)}
+
+/* Hero */
+.hero{
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:36px 20px 28px;
+  background:transparent;
+}
+.hero-lockup{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+.hero-monogram-img{
+  display:block;
+  width:min(240px,62vw);
+  height:auto;
+  border:none;
+  box-shadow:none;
+  background:transparent;
+}
+.hero-date{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(1.15rem,2.4vw,1.55rem);
+  font-weight:500;
+  letter-spacing:.46em;
+  color:#b69d67;
+  padding-left:.46em;
+  white-space:nowrap;
+  line-height:1.2;
+}
+
+/* Sections */
+section{
+  padding:84px 0;
+  text-align:center;
+  border-top:1px solid var(--line);
+}
+.section-title{
+  font:400 clamp(48px,7vw,68px) "Pinyon Script",cursive;
+  color:var(--gold);
+  margin:0 0 14px;
+}
+.section-intro{
+  font:500 1.35rem "Cormorant Garamond",serif;
+  letter-spacing:.04em;
+  color:var(--muted);
+  max-width:680px;
+  margin:0 auto 34px;
+  line-height:1.55;
+}
+.details-section{background:var(--paper)}
+.details-section .section-intro{margin-bottom:18px}
+
+/* Alternating Backgrounds */
+.bg-white{background:rgba(255,255,255,.38)}
+.bg-champagne{background:var(--paper)}
+
+/* Countdown */
+.countdown{
+  background:rgba(255,255,255,.38);
+  border-top:1px solid var(--line);
+}
+.timer{
+  display:flex;
+  justify-content:center;
+  gap:clamp(18px,5vw,56px);
+  flex-wrap:wrap;
+  margin:35px auto 22px;
+}
+.unit{min-width:90px}
+.num{
+  display:block;
+  font:400 clamp(50px,8vw,74px) "Cormorant Garamond",serif;
+  color:var(--gold-dark);
+  letter-spacing:.03em;
+}
+.unit span:last-child{
+  font-family:"Cinzel","Cormorant Garamond",serif;
+  font-size:0.82rem;
+  font-weight:500;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* Details */
+.details-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+  margin-top:20px;
+  text-align:center;
+}
+.detail{
+  padding:40px 30px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.32);
+}
+.detail h3{
+  font:600 1.05rem "Cinzel","Cormorant Garamond",serif;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gold-dark);
+  margin:10px 0;
+}
+.detail .place{
+  font:600 1.8rem "Cormorant Garamond",serif;
+  line-height:1.25;
+  margin:16px 0;
+  color:var(--ink);
+}
+.detail p{
+  font-size:1.05rem;
+  line-height:1.75;
+  color:var(--muted);
+  margin:8px 0 18px;
+}
+.detail a{
+  font-family:"Cinzel","Cormorant Garamond",serif;
+  display:inline-block;
+  margin-top:8px;
+  font-size:0.82rem;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  text-decoration:none;
+  border-bottom:2px solid var(--gold);
+  padding-bottom:6px;
+}
+
+/* Seamless Borderless Timeline Lockup */
+.timeline-lockup{
+  max-width:440px;
+  margin:0 auto;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+  padding:0;
+}
+.timeline-lockup img{
+  display:block;
+  width:100%;
+  max-height:68vh;
+  object-fit:contain;
+  height:auto;
+  border:none;
+  box-shadow:none;
+  background:transparent;
+  mix-blend-mode:multiply;
+}
+
+/* Seamless Borderless Section Lockups (Dress, Entourage, Seating, Menu) */
+.seamless-lockup{
+  max-width:720px;
+  margin:0 auto;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+  padding:0;
+}
+.seamless-lockup--narrow{
+  max-width:640px;
+}
+.seamless-lockup img{
+  display:block;
+  width:100%;
+  height:auto;
+  border:none;
+  box-shadow:none;
+  background:transparent;
+  mix-blend-mode:multiply;
+}
+
+/* Entourage Text List — Exact Split Alignment */
+.entourage-list{
+  max-width:760px;
+  margin:0 auto;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  color:var(--ink);
+  font-size:1.02rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  line-height:1.55;
+}
+.entourage-block{
+  margin-bottom:22px;
+}
+.entourage-block:last-child{
+  margin-bottom:0;
+}
+.entourage-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  column-gap:22px;
+  align-items:baseline;
+}
+.entourage-left{
+  text-align:right;
+}
+.entourage-right{
+  text-align:left;
+}
+.entourage-center{
+  text-align:center;
+}
+.entourage-label{
+  font-weight:700;
+  color:var(--ink);
+}
+.entourage-name{
+  font-weight:400;
+  color:var(--ink);
+}
+.entourage-label-space{
+  margin-bottom:4px;
+}
+.entourage-line-gap{
+  margin-top:4px;
+}
+
+/* Gentle Reminders */
+.reminders-box{
+  max-width:780px;
+  margin:28px auto 0;
+  padding:40px 34px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.38);
+  text-align:center;
+  font-family:"Cormorant Garamond",serif;
+}
+.reminder-item{
+  padding:22px 0;
+  border-bottom:1px solid var(--line);
+}
+.reminder-item:last-child{
+  border-bottom:none;
+  padding-bottom:6px;
+}
+.reminder-heading{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin-bottom:14px;
+  font-family:"Cormorant Garamond",serif;
+  font-size:1.2rem;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold-dark);
+}
+.reminder-icon{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  flex-shrink:0;
+}
+.reminders-box p{
+  font-family:"Cormorant Garamond",serif;
+  font-size:1.18rem;
+  font-weight:500;
+  line-height:1.7;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink);
+  margin:0 auto 14px;
+  max-width:660px;
+}
+.reminders-box p:last-child{margin-bottom:0}
+
+/* RSVP */
+.rsvp{background:#eeeae1;border-top:1px solid var(--line)}
+.submit{
+  font-family:"Cinzel","Cormorant Garamond",serif;
+  display:inline-block;
+  width:min(100%,400px);
+  padding:20px 24px;
+  background:var(--gold);
+  border:1px solid var(--gold);
+  color:#fff;
+  text-decoration:none;
+  text-align:center;
+  text-transform:uppercase;
+  letter-spacing:.2em;
+  font-size:0.95rem;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:12px;
+  transition:.2s;
+}
+.submit:hover{background:var(--gold-dark)}
+.form-note{
+  font-size:1.05rem;
+  line-height:1.7;
+  color:var(--muted);
+  text-align:center;
+  max-width:640px;
+  margin:22px auto 0;
+}
+
+footer{padding:56px 20px;text-align:center;border-top:1px solid var(--line)}
+footer .script{font-size:58px}
+footer .amp{
+  font-family:"Aniyah","Cormorant Garamond",Georgia,serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:0.85em;
+  vertical-align:0.04em;
+  padding:0 0.08em;
+}
+footer p{
+  font-family:"Cinzel","Cormorant Garamond",serif;
+  font-size:0.82rem;
+  font-weight:500;
+  letter-spacing:.2em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+@media(max-width:650px){
+  html{font-size:17px}
+  section[id],
+  header[id]{
+    scroll-margin-top:110px;
+  }
+  .hero{min-height:auto;padding:36px 16px 56px}
+  .navinner{gap:10px 16px}
+  .navinner a{font-size:0.75rem;letter-spacing:.12em}
+  .details-grid{grid-template-columns:1fr}
+  .entourage-list{font-size:0.82rem;letter-spacing:.08em}
+  .entourage-pair{column-gap:14px}
+  .detail,.reminders-box{padding:28px 18px}
+  .reminder-heading{font-size:1.05rem;gap:10px}
+  .reminder-icon{width:36px;height:36px}
+  .reminders-box p{font-size:1.05rem}
+  section{padding:64px 0}
+  .timeline-lockup{max-width:340px}
+  .timeline-lockup img{max-height:62vh}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navinner">
+    <a href="#countdown">Countdown</a>
+    <a href="#details">The Details</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#dress">Dress Code</a>
+    <a href="#entourage">Entourage</a>
+    <a href="#seating">Seating Arrangement</a>
+    <a href="#menu">Menu</a>
+    <a href="#reminders">Reminders</a>
+    <a href="#rsvp">RSVP</a>
+  </div>
+</nav>
+
+<header class="hero" id="countdown">
+  <div class="hero-lockup" aria-label="B &amp; C — 01 . 23 . 2027">
+    <img class="hero-monogram-img" src="bc-monogram.png" alt="B and C monogram">
+    <div class="hero-date">01 . 23 . 2027</div>
+  </div>
+</header>
+
+<main>
+  <section class="countdown">
+    <div class="wrap">
+      <h2 class="section-title">Counting the moments</h2>
+      <p class="section-intro">Until we begin our forever together.</p>
+      <div class="timer" aria-live="off">
+        <div class="unit"><span class="num" id="days">—</span><span>Days</span></div>
+        <div class="unit"><span class="num" id="hours">—</span><span>Hours</span></div>
+        <div class="unit"><span class="num" id="minutes">—</span><span>Minutes</span></div>
+        <div class="unit"><span class="num" id="seconds">—</span><span>Seconds</span></div>
+      </div>
+      <p class="eyebrow">January 23, 2027 · 3:45 AM · Manila time (UTC+8)</p>
+    </div>
+  </section>
+
+  <section class="details-section" id="details">
+    <div class="wrap">
+      <h2 class="section-title">The Wedding Day</h2>
+      <p class="section-intro">We would be honored to have you with us as we celebrate our marriage.</p>
+      <div class="details-grid">
+        <article class="detail">
+          <div class="eyebrow">The Ceremony · 3:45 PM</div>
+          <h3>Ceremony</h3>
+          <div class="place">Basilica Minore San Sebastian<br>Our Lady of Mount Carmel</div>
+          <p>Plaza del Carmen<br>Quiapo, Manila</p>
+          <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Basilica+Minore+San+Sebastian+Manila">View on Google Maps</a>
+        </article>
+        <article class="detail">
+          <div class="eyebrow">The Celebration</div>
+          <h3>Reception</h3>
+          <div class="place">Lola Café<br>S Maison</div>
+          <p>Pasay City</p>
+          <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lola+Cafe+S+Maison+Pasay">View on Google Maps</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline-section bg-white" id="timeline">
+    <div class="wrap">
+      <h2 class="section-title">Wedding Timeline</h2>
+      <p class="section-intro">A few moments we'll share together.</p>
+      <div class="timeline-lockup">
+        <img src="WT - WHOLE.png" alt="Wedding Timeline">
+      </div>
+    </div>
+  </section>
+
+  <section class="seamless-section bg-champagne" id="dress">
+    <div class="wrap">
+      <h2 class="section-title">Dress Code</h2>
+      <p class="section-intro">Kindly celebrate with us in these colors.</p>
+      <div class="seamless-lockup">
+        <img src="dress-code.png" alt="Dress Code — Ladies Champagne, Gents Gray Silver">
+      </div>
+    </div>
+  </section>
+
+  <section class="seamless-section bg-white" id="entourage">
+    <div class="wrap">
+      <h2 class="section-title">The Entourage</h2>
+      <p class="section-intro">With our dearest family and friends standing beside us.</p>
+      <!--
+      <div class="seamless-lockup">
+        <img src="entourage.png" alt="The Entourage">
+      </div>
+      -->
+      <div class="entourage-list">
+        <!-- Parents -->
+        <div class="entourage-block">
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-label">Parent of the Groom</div>
+            <div class="entourage-right entourage-label">Parent of the Bride</div>
+          </div>
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-name">Rollie Suarez</div>
+            <div class="entourage-right entourage-name">Rolly Billones</div>
+          </div>
+          <div class="entourage-pair entourage-line-gap">
+            <div class="entourage-left entourage-name">Beverly Suarez</div>
+            <div class="entourage-right entourage-name">Roliebeth Billones</div>
+          </div>
+        </div>
+
+        <!-- Life Godparents -->
+        <div class="entourage-block">
+          <div class="entourage-center entourage-label entourage-label-space">Life Godparents</div>
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-name">Nhate James Hernandez</div>
+            <div class="entourage-right entourage-name">Mylene Mendoza</div>
+          </div>
+          <div class="entourage-pair entourage-line-gap">
+            <div class="entourage-left entourage-name">Ruel Poblete</div>
+            <div class="entourage-right entourage-name">Leonida Poblete</div>
+          </div>
+          <div class="entourage-pair entourage-line-gap">
+            <div class="entourage-left"></div>
+            <div class="entourage-right entourage-name">Bernadette Aguilar</div>
+          </div>
+        </div>
+
+        <!-- Best Man & Maid of Honor -->
+        <div class="entourage-block">
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-label">Best Man</div>
+            <div class="entourage-right entourage-label">Maid of Honor</div>
+          </div>
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-name">Roland Clifford Suarez</div>
+            <div class="entourage-right entourage-name">Jilian Billones</div>
+          </div>
+        </div>
+
+        <!-- Light Our Path -->
+        <div class="entourage-block">
+          <div class="entourage-center entourage-label entourage-label-space">Light Our Path</div>
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-name">Roland Audrey Suarez</div>
+            <div class="entourage-right entourage-name">Maybelle Grace Lopez</div>
+          </div>
+        </div>
+
+        <!-- To Clothe Us As One -->
+        <div class="entourage-block">
+          <div class="entourage-center entourage-label entourage-label-space">To Clothe Us As One</div>
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-name">Jan Hernan Moscoso</div>
+            <div class="entourage-right entourage-name">Chloe Marielle Suarez</div>
+          </div>
+        </div>
+
+        <!-- To Bind Us Together -->
+        <div class="entourage-block">
+          <div class="entourage-center entourage-label entourage-label-space">To Bind Us Together</div>
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-name">Rhyan Jastine Billones</div>
+            <div class="entourage-right entourage-name">Quesha Anne Baye Beo</div>
+          </div>
+        </div>
+
+        <!-- Ring Bearer -->
+        <div class="entourage-block">
+          <div class="entourage-center entourage-label">Ring Bearer</div>
+          <div class="entourage-center entourage-name">Zoe Ianna Suarez</div>
+        </div>
+
+        <!-- Bible Bearer & Coin Bearer -->
+        <div class="entourage-block">
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-label">Bible Bearer</div>
+            <div class="entourage-right entourage-label">Coin Bearer</div>
+          </div>
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-name">Ashley Nichole Billones</div>
+            <div class="entourage-right entourage-name">Alexandria Mula Cruz</div>
+          </div>
+        </div>
+
+        <!-- Banner Bearers -->
+        <div class="entourage-block">
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-label">Groom Banner Bearer</div>
+            <div class="entourage-right entourage-label">Bride Banner Bearer</div>
+          </div>
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-name">Matcha</div>
+            <div class="entourage-right entourage-name">Oppa</div>
+          </div>
+          <div class="entourage-center entourage-name entourage-line-gap">Von Clark Miguel Chavez</div>
+        </div>
+
+        <!-- Flower Grannies -->
+        <div class="entourage-block">
+          <div class="entourage-center entourage-label entourage-label-space">Flower Grannies</div>
+          <div class="entourage-pair">
+            <div class="entourage-left entourage-name">Beatriz Musico</div>
+            <div class="entourage-right entourage-name">Beatriz Salva</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seamless-section bg-champagne" id="seating">
+    <div class="wrap">
+      <h2 class="section-title">Seating Arrangement</h2>
+      <p class="section-intro">Find your seat as we dine and celebrate together.</p>
+      <div class="seamless-lockup seamless-lockup--narrow">
+        <img src="seating.png" alt="Seating Arrangement">
+      </div>
+    </div>
+  </section>
+
+  <section class="seamless-section bg-white" id="menu">
+    <div class="wrap">
+      <h2 class="section-title">Menu</h2>
+      <p class="section-intro">A feast prepared for our celebration at Lola Café.</p>
+      <div class="seamless-lockup seamless-lockup--narrow">
+        <img src="menu.png" alt="Wedding Menu">
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-champagne" id="reminders">
+    <div class="wrap">
+      <h2 class="section-title">Gentle Reminders</h2>
+      <div class="reminders-box">
+        <div class="reminder-item">
+          <div class="reminder-heading">
+            <img class="reminder-icon" src="unplugged-camera.png" alt="Unplugged Ceremony Icon">
+            <span>UNPLUGGED CEREMONY</span>
+          </div>
+          <p>THE BRIDE AND GROOM KINDLY REQUEST AN UNPLUGGED CEREMONY.</p>
+          <p>PLEASE TURN OFF ALL DEVICES AND ENJOY BEING FULLY PRESENT IN THIS MOMENT WITH US.</p>
+        </div>
+
+        <div class="reminder-item">
+          <div class="reminder-heading">
+            <img class="reminder-icon" src="no-plus-one.png" alt="No Plus One Icon">
+            <span>NO PLUS ONE</span>
+          </div>
+          <p>DUE TO LIMITED VENUE CAPACITY, WE KINDLY ASK THAT ONLY THE GUESTS WHOSE NAMES APPEAR ON THE INVITATION ATTEND OUR WEDDING. WE HOPE YOU UNDERSTAND THAT WE’RE UNABLE TO ACCOMMODATE ADDITIONAL GUESTS OR PLUS ONES. THANK YOU SO MUCH FOR YOUR UNDERSTANDING AND FOR HELPING US KEEP OUR CELEBRATION JUST AS WE’VE PLANNED. WE CAN’T WAIT TO SHARE THIS UNFORGETTABLE DAY WITH YOU!</p>
+        </div>
+
+        <div class="reminder-item">
+          <div class="reminder-heading">
+            <img class="reminder-icon" src="procession-clock.png" alt="Procession Time Icon">
+            <span>PROCESSION TIME</span>
+          </div>
+          <p>THE PROCESSION WILL START AT EXACTLY 3:45 PM, SO PLEASE ARRIVE ON TIME TO ALLOW OUR COORDINATORS TO ORGANIZE AND BRIEF THE ENTOURAGE AND GUESTS.</p>
+          <p>WE ALSO WOULD LIKE TO REMIND TO CONSIDER TRAFFIC AND TRAVEL TIME AS ROADS AROUND THE AREA ARE BUSY.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <div class="wrap">
+      <h2 class="section-title">Kindly RSVP</h2>
+      <p class="section-intro">Your presence would mean the world to us. Please let us know if you'll be joining us by completing our RSVP form.</p>
+      <a class="submit" href="https://forms.gle/nJLxfUhagfFsttMQ6" target="_blank" rel="noopener">Open RSVP Form</a>
+      <p class="form-note">The button will open our official Google RSVP form in a new tab. Kindly submit one response per invited guest. This invitation is intended only for the named guest; additional guests cannot be accommodated.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="script">Celine <span class="amp">&amp;</span> Brent</div>
+  <p>01 · 23 · 2027 · Save The Date!</p>
+</footer>
+
+<script>
+// 3:45 AM on January 23, 2027 in Manila (UTC+8) = 2027-01-22T19:45:00Z.
+const target = Date.parse("2027-01-22T19:45:00Z");
+function tick(){
+  const diff=Math.max(0,target-Date.now());
+  const d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+  document.getElementById("days").textContent=d;
+  document.getElementById("hours").textContent=String(h).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+}
+tick();
+setInterval(tick,1000);
+</script>
+</body>
+</html>
