@@ -417,25 +417,85 @@ footer p{
   text-transform:uppercase;
 }
 
-@media(max-width:650px){
-  html{font-size:17px}
-  section[id],
-  header[id]{
-    scroll-margin-top:110px;
+:root {
+  --nav-height: 76px;
+}
+
+html {
+  scroll-padding-top: var(--nav-height);
+}
+
+section[id],
+header[id] {
+  scroll-margin-top: var(--nav-height);
+}
+
+@media (max-width: 900px) {
+  html { font-size: 16px; }
+  nav { padding: 10px 8px; }
+  .navinner { gap: 6px 12px; }
+  .navinner a { font-size: 0.72rem; letter-spacing: .1em; padding: 3px 4px; }
+
+  .hero { padding: 28px 16px 36px; }
+
+  /* Fit each section cleanly within the mobile screen below the sticky nav */
+  section {
+    min-height: calc(100dvh - var(--nav-height));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(20px, 3.5vh, 40px) 0;
   }
-  .hero{min-height:auto;padding:36px 16px 56px}
-  .navinner{gap:10px 16px}
-  .navinner a{font-size:0.75rem;letter-spacing:.12em}
-  .details-grid{grid-template-columns:1fr}
-  .entourage-list{font-size:0.82rem;letter-spacing:.08em}
-  .entourage-pair{column-gap:14px}
-  .detail,.reminders-box{padding:28px 18px}
-  .reminder-heading{font-size:1.05rem;gap:10px}
-  .reminder-icon{width:36px;height:36px}
-  .reminders-box p{font-size:1.05rem}
-  section{padding:64px 0}
-  .timeline-lockup{max-width:340px}
-  .timeline-lockup img{max-height:62vh}
+
+  .section-title {
+    font-size: clamp(34px, 7.5vw, 52px);
+    margin-bottom: 6px;
+  }
+
+  .section-intro {
+    font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  /* Prevent tall graphics from overflowing off-screen */
+  .timeline-lockup img,
+  .seamless-lockup img {
+    max-height: calc(68dvh - var(--nav-height));
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  /* Compact spacing for text-heavy sections on portrait phones */
+  .details-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
+  .detail { padding: 16px 14px; }
+  .detail .place { font-size: 1.35rem; margin: 8px 0; }
+  .detail p { font-size: 0.92rem; line-height: 1.4; margin: 4px 0 8px; }
+
+  .entourage-list { font-size: 0.74rem; letter-spacing: .06em; line-height: 1.32; }
+  .entourage-block { margin-bottom: 10px; }
+  .entourage-pair { column-gap: 10px; }
+
+  .reminders-box { margin-top: 10px; padding: 14px 14px; }
+  .reminder-item { padding: 10px 0; }
+  .reminder-heading { font-size: 0.95rem; margin-bottom: 6px; gap: 8px; }
+  .reminder-icon { width: 26px; height: 26px; }
+  .reminders-box p { font-size: 0.85rem; line-height: 1.4; margin-bottom: 6px; }
+}
+
+/* Dynamic adjustments when rotated to Landscape */
+@media (max-width: 920px) and (orientation: landscape) {
+  section {
+    min-height: calc(100dvh - var(--nav-height));
+    padding: 14px 0;
+  }
+  .details-grid { grid-template-columns: 1fr 1fr; }
+  .timeline-lockup img,
+  .seamless-lockup img {
+    max-height: calc(64dvh - var(--nav-height));
+  }
 }
 </style>
 </head>
@@ -455,7 +515,7 @@ footer p{
   </div>
 </nav>
 
-<header class="hero" id="countdown">
+<header class="hero" id="top">
   <div class="hero-lockup" aria-label="B &amp; C — 01 . 23 . 2027">
     <img class="hero-monogram-img" src="bc-monogram.png" alt="B and C monogram">
     <div class="hero-date">01 . 23 . 2027</div>
@@ -463,7 +523,7 @@ footer p{
 </header>
 
 <main>
-  <section class="countdown">
+  <section class="countdown" id="countdown">
     <div class="wrap">
       <h2 class="section-title">Counting the moments</h2>
       <p class="section-intro">Until we begin our forever together.</p>
@@ -714,21 +774,44 @@ footer p{
 </footer>
 
 <script>
-// 3:45 AM on January 23, 2027 in Manila (UTC+8) = 2027-01-22T19:45:00Z.
-const target = Date.parse("2027-01-22T19:45:00Z");
-function tick(){
-  const diff=Math.max(0,target-Date.now());
-  const d=Math.floor(diff/86400000),
-        h=Math.floor(diff%86400000/3600000),
-        m=Math.floor(diff%3600000/60000),
-        s=Math.floor(diff%60000/1000);
-  document.getElementById("days").textContent=d;
-  document.getElementById("hours").textContent=String(h).padStart(2,"0");
-  document.getElementById("minutes").textContent=String(m).padStart(2,"0");
-  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+// 3:45 PM on January 23, 2027 in Manila (UTC+8) = 2027-01-23T07:45:00Z
+const target = Date.parse("2027-01-23T07:45:00Z");
+function tick() {
+  const diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 86400000),
+        h = Math.floor(diff % 86400000 / 3600000),
+        m = Math.floor(diff % 3600000 / 60000),
+        s = Math.floor(diff % 60000 / 1000);
+  document.getElementById("days").textContent = d;
+  document.getElementById("hours").textContent = String(h).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(s).padStart(2, "0");
 }
 tick();
-setInterval(tick,1000);
+setInterval(tick, 1000);
+
+// Exact border-line scroll alignment for mobile portrait & landscape
+const navEl = document.querySelector("nav");
+function syncNavHeight() {
+  const h = navEl ? Math.ceil(navEl.getBoundingClientRect().height) : 76;
+  document.documentElement.style.setProperty("--nav-height", h + "px");
+  return h;
+}
+syncNavHeight();
+window.addEventListener("resize", syncNavHeight);
+window.addEventListener("orientationchange", () => setTimeout(syncNavHeight, 150));
+
+document.querySelectorAll('.navinner a[href^="#"]').forEach(link => {
+  link.addEventListener("click", (e) => {
+    const targetSection = document.querySelector(link.getAttribute("href"));
+    if (!targetSection) return;
+    e.preventDefault();
+    const offset = syncNavHeight();
+    const topPos = targetSection.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
+    history.pushState(null, "", link.getAttribute("href"));
+  });
+});
 </script>
 </body>
 </html>
