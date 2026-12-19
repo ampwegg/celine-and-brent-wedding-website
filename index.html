@@ -175,18 +175,30 @@ section{
   background:transparent;
 }
 .hero-date{
-  display:block;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  column-gap:.38em;
   width:100%;
-  text-align:center;
   font-family:"Cormorant Garamond",Georgia,serif;
   font-size:clamp(0.95rem,2vw,1.25rem);
   font-weight:500;
   letter-spacing:.38em;
-  text-indent:.38em;
   color:#b69d67;
   white-space:nowrap;
   line-height:1.2;
   margin:0 auto;
+}
+.hero-date .date-left{
+  text-align:right;
+}
+.hero-date .date-center{
+  text-align:center;
+  padding-left:.38em;
+}
+.hero-date .date-right{
+  text-align:left;
+  padding-left:.38em;
 }
 
 /* Moon & Thin Line Divider — Exact Center Alignment */
@@ -635,13 +647,20 @@ footer .footer-date{
     width: min(110px, 28vw) !important;
     margin: 0 auto !important;
   }
-  .hero-date {
+      .hero-date {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    column-gap: .34em !important;
     font-size: 0.88rem !important;
     letter-spacing: .34em !important;
-    text-indent: .34em !important;
+    text-indent: 0 !important;
     padding-left: 0 !important;
-    text-align: center !important;
   }
+  .hero-date .date-center,
+  .hero-date .date-right {
+    padding-left: .34em !important;
+  }
+
   .moon-divider {
     margin: 8px auto 10px !important;
   }
@@ -760,8 +779,12 @@ footer .footer-date{
     <div class="wrap">
       <div class="hero-compact" aria-label="B &amp; C — 01 . 23 . 2027">
         <img class="hero-monogram-img" src="bc-monogram.png" alt="B and C monogram">
-        <div class="hero-date">01 . 23 . 2027</div>
-      </div>
+        <div class="hero-date" aria-label="01 . 23 . 2027">
+  <span class="date-left">01 .</span>
+  <span class="date-center">23</span>
+  <span class="date-right">. 2027</span>
+</div>
+
 
       <div class="moon-divider" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
