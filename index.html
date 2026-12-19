@@ -456,32 +456,59 @@ section{
 .reminders-list p:last-child{margin-bottom:0}
 
 /* RSVP */
-.submit{
+.rsvp-wrap{
+  max-width:740px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.rsvp-title{
+  font-family:"Citadel Script Std","Pinyon Script",cursive !important;
+  font-size:clamp(46px, 9vw, 68px) !important;
+  margin-bottom:16px !important;
+}
+.rsvp-lead{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(1.05rem, 3.8vw, 1.3rem);
+  font-weight:500;
+  line-height:1.55;
+  color:var(--ink);
+  max-width:640px;
+  margin:0 auto 28px;
+}
+.submit.rsvp-btn{
   font-family:"Cinzel","Cormorant Garamond",serif;
   display:inline-block;
-  width:min(100%,400px);
-  padding:20px 24px;
+  width:auto;
+  min-width:240px;
+  max-width:85%;
+  padding:16px 36px;
   background:var(--gold);
   border:1px solid var(--gold);
-  color:#fff;
+  color:#ffffff;
   text-decoration:none;
   text-align:center;
   text-transform:uppercase;
-  letter-spacing:.2em;
-  font-size:0.95rem;
+  letter-spacing:.22em;
+  font-size:0.86rem;
   font-weight:600;
   cursor:pointer;
-  margin-top:12px;
-  transition:.2s;
+  margin:4px auto 28px;
+  transition:background .2s ease, transform .2s ease;
 }
-.submit:hover{background:var(--gold-dark)}
+.submit.rsvp-btn:hover{
+  background:var(--gold-dark);
+}
 .form-note{
-  font-size:1.05rem;
-  line-height:1.7;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(0.95rem, 3.4vw, 1.1rem);
+  line-height:1.65;
   color:var(--muted);
   text-align:center;
   max-width:640px;
-  margin:22px auto 0;
+  margin:0 auto;
 }
 
 /* Full-Page Sized Footer */
@@ -748,6 +775,35 @@ footer .footer-date{
   }
 }
 
+  /* RSVP Mobile Balanced Layout */
+  #rsvp .rsvp-wrap {
+    width: 92% !important;
+    padding: 12px 0 !important;
+    justify-content: space-evenly !important;
+    min-height: calc(var(--section-vh) - 48px) !important;
+  }
+  #rsvp .rsvp-title {
+    font-size: clamp(42px, 10.5vw, 54px) !important;
+    margin-bottom: 10px !important;
+  }
+  #rsvp .rsvp-lead {
+    font-size: 1.02rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 18px !important;
+  }
+  #rsvp .submit.rsvp-btn {
+    width: auto !important;
+    min-width: 230px !important;
+    padding: 15px 32px !important;
+    margin: 8px auto 18px !important;
+    font-size: 0.82rem !important;
+  }
+  #rsvp .form-note {
+    font-size: 0.94rem !important;
+    line-height: 1.55 !important;
+  }
+
+
 @media (max-width: 920px) and (orientation: landscape) {
   .details-grid { grid-template-columns: 1fr 1fr !important; }
   .timeline-lockup img,
@@ -986,7 +1042,7 @@ footer .footer-date{
       <h2 class="section-title">Seating Arrangement</h2>
       <p class="section-intro">Find your seat as we dine and celebrate together.</p>
       <div class="seamless-lockup seamless-lockup--narrow">
-        <img src="SEATINGNEW.png" alt="Seating Arrangement">
+        <img src="SEATINGNEW.PNG" alt="Seating Arrangement">
       </div>
     </div>
   </section>
@@ -1035,11 +1091,14 @@ footer .footer-date{
   </section>
 
   <section class="rsvp" id="rsvp">
-    <div class="wrap">
-      <h2 class="section-title">Kindly RSVP</h2>
-      <p class="section-intro">Your presence would mean the world to us. Please let us know if you'll be joining us by completing our RSVP form.</p>
-      <a class="submit" href="https://forms.gle/nJLxfUhagfFsttMQ6" target="_blank" rel="noopener">Open RSVP Form</a>
-      <p class="form-note">The button will open our official Google RSVP form in a new tab. Kindly submit one response per invited guest. This invitation is intended only for the named guest; additional guests cannot be accommodated.</p>
+    <div class="wrap rsvp-wrap">
+      <h2 class="section-title rsvp-title">Kindly RSVP</h2>
+      <p class="rsvp-lead">Your presence would mean the world to us. Please let us know if you will be celebrating with us by completing our online RSVP form.</p>
+      
+      <!-- Replace the href="#" below with your actual Google Form link -->
+      <a class="submit rsvp-btn" target="_blank" rel="noopener" href="YOUR_GOOGLE_FORM_URL_HERE">Open RSVP Form</a>
+      
+      <p class="form-note">The button above will open our official Google RSVP form in a new tab. Kindly submit one response per invited guest. As much as we would love to celebrate with everyone, this invitation is reserved strictly for the named guest and additional companions cannot be accommodated.</p>
     </div>
   </section>
 </main>
