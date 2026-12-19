@@ -699,7 +699,7 @@ footer .footer-date{
       <p class="eyebrow">January 23, 2027 · 3:45 PM · Manila time (UTC+8)</p>
 
       <!-- Replace "your-music.mp3" with your actual audio filename -->
-      <audio id="bgMusic" src="./music.MP3" loop preload="auto"></audio>
+      <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
 	<button type="button" class="audio-btn" id="audioToggleBtn" aria-pressed="false">
 	<span id="audioBtnText">PLAY</span>
 </button>
@@ -945,23 +945,29 @@ footer .footer-date{
 </footer>
 
 <script>
-// 3:45 PM on January 23, 2027 in Manila (UTC+8) = 2027-01-23T07:45:00Z
+// 1. Countdown Timer: 3:45 PM on January 23, 2027 in Manila (UTC+8) = 2027-01-23T07:45:00Z
 const target = Date.parse("2027-01-23T07:45:00Z");
-function tick(){
-  const diff=Math.max(0,target-Date.now());
-  const d=Math.floor(diff/86400000),
-        h=Math.floor(diff%86400000/3600000),
-        m=Math.floor(diff%3600000/60000),
-        s=Math.floor(diff%60000/1000);
-  document.getElementById("days").textContent=d;
-  document.getElementById("hours").textContent=String(h).padStart(2,"0");
-  document.getElementById("minutes").textContent=String(m).padStart(2,"0");
-  document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+function tick() {
+  const diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+
+  const elD = document.getElementById("days");
+  const elH = document.getElementById("hours");
+  const elM = document.getElementById("minutes");
+  const elS = document.getElementById("seconds");
+
+  if (elD) elD.textContent = d;
+  if (elH) elH.textContent = String(h).padStart(2, "0");
+  if (elM) elM.textContent = String(m).padStart(2, "0");
+  if (elS) elS.textContent = String(s).padStart(2, "0");
 }
 tick();
-setInterval(tick,1000);
+setInterval(tick, 1000);
 
-// Audio toggle: updates button (PLAY/PAUSE) and caption dynamically
+// 2. Audio Toggle & Guaranteed Auto-Loop
 const bgMusic = document.getElementById("bgMusic");
 const audioBtn = document.getElementById("audioToggleBtn");
 const audioBtnText = document.getElementById("audioBtnText");
@@ -980,46 +986,28 @@ if (audioBtn && bgMusic) {
     if (bgMusic.paused) {
       if (audioHint) audioHint.textContent = "Loading music...";
       bgMusic.play().then(() => {
-        audioBtnText.textContent = "PAUSE";
+        if (audioBtnText) audioBtnText.textContent = "PAUSE";
         audioBtn.setAttribute("aria-pressed", "true");
         if (audioHint) audioHint.textContent = "Music playing";
       }).catch((err) => {
-        const code = bgMusic.error ? " (Error " + bgMusic.error.code + ")" : "";
-        if (audioHint) audioHint.textContent = "Could not play audio" + code;
-        console.error(err);
+        const code = bgMusic.error ? " (Code " + bgMusic.error.code + ")" : "";
+        if (audioHint) audioHint.textContent = "Playback error" + code;
+        console.error("Audio playback failed:", err);
       });
     } else {
       bgMusic.pause();
-      audioBtnText.textContent = "PLAY";
+      if (audioBtnText) audioBtnText.textContent = "PLAY";
       audioBtn.setAttribute("aria-pressed", "false");
       if (audioHint) audioHint.textContent = "Press to play our music";
     }
   });
 }
 
-// Viewport framing, sideways nav scroll cue & initial nudge
+// 3. Viewport Framing, Sideways Nav Scroll Cue & Smooth Anchor Scroll
 const navEl = document.querySelector("nav");
 const navInner = document.getElementById("navInner");
 const navScrollHint = document.getElementById("navScrollHint");
 const navLinks = Array.from(document.querySelectorAll('.navinner a[href^="#"]'));
-
-document.querySelectorAll('.navinner a[href^="#"], .back-to-top[href^="#"]').forEach(link => {
-  link.addEventListener("click", (e) => {
-    const targetSection = document.querySelector(link.getAttribute("href"));
-    if (!targetSection) return;
-    e.preventDefault();
-    if (link.closest(".navinner")) {
-      navLinks.forEach(a => a.classList.remove("is-active"));
-      link.classList.add("is-active");
-      link.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    }
-    const offset = syncViewportBounds();
-    const topPos = Math.round(targetSection.getBoundingClientRect().top + window.scrollY - offset);
-    window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
-    history.pushState(null, "", link.getAttribute("href"));
-  });
-});
-
 
 function syncViewportBounds() {
   const navH = navEl ? Math.ceil(navEl.getBoundingClientRect().height) : 54;
@@ -1039,6 +1027,7 @@ function updateNavHint() {
 syncViewportBounds();
 window.addEventListener("resize", syncViewportBounds);
 window.addEventListener("orientationchange", () => setTimeout(syncViewportBounds, 180));
+
 if (navInner) {
   navInner.addEventListener("scroll", updateNavHint, { passive: true });
   setTimeout(() => {
@@ -1049,14 +1038,16 @@ if (navInner) {
   }, 600);
 }
 
-navLinks.forEach(link => {
+document.querySelectorAll('.navinner a[href^="#"], .back-to-top[href^="#"]').forEach(link => {
   link.addEventListener("click", (e) => {
     const targetSection = document.querySelector(link.getAttribute("href"));
     if (!targetSection) return;
     e.preventDefault();
-    navLinks.forEach(a => a.classList.remove("is-active"));
-    link.classList.add("is-active");
-    link.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    if (link.closest(".navinner")) {
+      navLinks.forEach(a => a.classList.remove("is-active"));
+      link.classList.add("is-active");
+      link.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
     const offset = syncViewportBounds();
     const topPos = Math.round(targetSection.getBoundingClientRect().top + window.scrollY - offset);
     window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
@@ -1076,5 +1067,6 @@ window.addEventListener("scroll", () => {
   }
 }, { passive: true });
 </script>
+
 </body>
 </html>
