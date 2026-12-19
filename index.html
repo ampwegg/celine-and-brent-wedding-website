@@ -467,16 +467,18 @@ footer{
 footer .script{
   font-family:"Aniyah","Pinyon Script",cursive;
   font-weight:400;
-  font-size:clamp(46px, 10vw, 72px);
-  line-height:1.25;
+  font-size:clamp(46px, 11vw, 72px);
+  line-height:1.15;
 }
 footer .amp{
+  display:inline-block;
   font-family:"Aniyah","Pinyon Script",cursive;
   font-style:normal;
   font-weight:400;
-  font-size:0.52em;
-  vertical-align:0.14em;
-  padding:0 0.14em;
+  font-size:0.5em;
+  line-height:1;
+  margin:4px 0;
+  vertical-align:baseline;
 }
 footer p{
   font-family:"Cinzel","Cormorant Garamond",serif;
@@ -635,43 +637,49 @@ footer .footer-date{
   .entourage-block { margin-bottom: 8px; }
   .entourage-pair { column-gap: 10px; }
 
-  /* Borderless Gentle Reminders — Exact same font scale as Entourage */
+  /* Gentle Reminders — Guaranteed 100% Mobile Viewport Fit & Clear Hierarchy */
+  #reminders .section-title {
+    font-size: clamp(32px, 7.5vw, 44px) !important;
+    margin-bottom: 6px !important;
+  }
   .reminders-list {
-    max-width: 94%;
-    margin: 4px auto 0;
-    font-family: "Cormorant Garamond", Georgia, serif;
+    max-width: 94% !important;
+    margin: 2px auto 0 !important;
+    font-family: "Cormorant Garamond", Georgia, serif !important;
   }
   .reminder-item {
-    margin-bottom: 8px;
+    margin-bottom: 9px !important;
+    padding: 0 !important;
   }
   .reminder-item:last-child {
-    margin-bottom: 0;
+    margin-bottom: 0 !important;
   }
-    .reminder-heading {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    margin-bottom: 2px;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: .08em;
-    line-height: 1.24;
-    color: var(--gold-dark);
+  .reminder-heading {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    margin-bottom: 2px !important;
+    font-family: "Cinzel", "Cormorant Garamond", serif !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: .12em !important;
+    line-height: 1.25 !important;
+    color: var(--gold-dark) !important;
   }
   .reminder-icon {
-    width: 14px;
-    height: 14px;
+    width: 14px !important;
+    height: 14px !important;
   }
   .reminders-list p {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 0.65rem;
-    font-weight: 400;
-    line-height: 1.22;
-    letter-spacing: .04em;
-    color: var(--gold-dark);
-    margin: 0 auto 2px;
+    font-family: "Cormorant Garamond", Georgia, serif !important;
+    font-size: 0.62rem !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: .04em !important;
+    color: var(--gold-dark) !important;
+    margin: 0 auto 2px !important;
+    max-width: 100% !important;
   }
 
 }
@@ -971,7 +979,7 @@ footer .footer-date{
 </main>
 
 <footer>
-  <div class="script">Celine <span class="amp">&amp;</span> Brent</div>
+  <div class="script">Celine<br><span class="amp">&amp;</span><br>Brent</div>
   <p class="save-date">Save The Date!</p>
   <p class="footer-date">01 · 23 · 2027</p>
   <a href="#countdown" class="back-to-top">Back to top &#8593;</a>
