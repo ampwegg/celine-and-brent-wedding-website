@@ -379,43 +379,49 @@ section{
 .entourage-label-space{margin-bottom:4px}
 .entourage-line-gap{margin-top:4px}
 
-  /* Borderless Gentle Reminders — Matched to Entourage scale so it fits 100% in mobile view */
-  .reminders-list {
-    max-width: 92%;
-    margin: 4px auto 0;
-    font-family: "Cormorant Garamond", Georgia, serif;
-  }
-  .reminder-item {
-    margin-bottom: 10px;
-  }
-  .reminder-item:last-child {
-    margin-bottom: 0;
-  }
-  .reminder-heading {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-bottom: 3px;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-    color: var(--ink);
-  }
-  .reminder-icon {
-    width: 16px;
-    height: 16px;
-  }
-  .reminders-list p {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 0.68rem;
-    font-weight: 400;
-    line-height: 1.26;
-    letter-spacing: .05em;
-    margin: 0 auto 3px;
-  }
-
+/* Borderless Gentle Reminders — Integrated Clean Flow */
+.reminders-list{
+  max-width:680px;
+  margin:12px auto 0;
+  text-align:center;
+  font-family:"Cormorant Garamond",Georgia,serif;
+}
+.reminder-item{
+  margin-bottom:24px;
+}
+.reminder-item:last-child{
+  margin-bottom:0;
+}
+.reminder-heading{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:6px;
+  font-family:"Cinzel","Cormorant Garamond",serif;
+  font-size:0.96rem;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gold-dark);
+}
+.reminder-icon{
+  width:28px;
+  height:28px;
+  object-fit:contain;
+  flex-shrink:0;
+}
+.reminders-list p{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:0.98rem;
+  font-weight:500;
+  line-height:1.55;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink);
+  margin:0 auto 4px;
+  max-width:620px;
+}
 .reminders-list p:last-child{margin-bottom:0}
 
 /* RSVP */
