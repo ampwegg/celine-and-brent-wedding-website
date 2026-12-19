@@ -400,7 +400,7 @@ section{
   margin-bottom:6px;
   font-family:"Cinzel","Cormorant Garamond",serif;
   font-size:0.96rem;
-  font-weight:600;
+  font-weight:700;
   letter-spacing:.2em;
   text-transform:uppercase;
   color:var(--gold-dark);
@@ -414,11 +414,11 @@ section{
 .reminders-list p{
   font-family:"Cormorant Garamond",Georgia,serif;
   font-size:0.98rem;
-  font-weight:500;
+  font-weight:400;
   line-height:1.55;
   letter-spacing:.08em;
   text-transform:uppercase;
-  color:var(--ink);
+  color:var(--gold-dark);
   margin:0 auto 4px;
   max-width:620px;
 }
@@ -635,12 +635,45 @@ footer .footer-date{
   .entourage-block { margin-bottom: 8px; }
   .entourage-pair { column-gap: 10px; }
 
-  /* Borderless Gentle Reminders compact fit */
-  .reminders-list { margin-top: 8px; }
-  .reminder-item { margin-bottom: 14px; }
-  .reminder-heading { font-size: 0.82rem; margin-bottom: 4px; gap: 7px; }
-  .reminder-icon { width: 20px; height: 20px; }
-  .reminders-list p { font-size: 0.74rem; line-height: 1.34; letter-spacing: .05em; margin-bottom: 4px; }
+  /* Borderless Gentle Reminders — Exact same font scale as Entourage */
+  .reminders-list {
+    max-width: 94%;
+    margin: 4px auto 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+  .reminder-item {
+    margin-bottom: 8px;
+  }
+  .reminder-item:last-child {
+    margin-bottom: 0;
+  }
+    .reminder-heading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 2px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    line-height: 1.24;
+    color: var(--gold-dark);
+  }
+  .reminder-icon {
+    width: 14px;
+    height: 14px;
+  }
+  .reminders-list p {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    line-height: 1.22;
+    letter-spacing: .04em;
+    color: var(--gold-dark);
+    margin: 0 auto 2px;
+  }
+
 }
 
 @media (max-width: 920px) and (orientation: landscape) {
