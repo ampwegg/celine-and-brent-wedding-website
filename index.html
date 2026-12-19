@@ -699,7 +699,7 @@ footer .footer-date{
       <p class="eyebrow">January 23, 2027 · 3:45 PM · Manila time (UTC+8)</p>
 
       <!-- Replace "your-music.mp3" with your actual audio filename -->
-      <audio id="bgMusic" src="music.mp3" loop preload="none"></audio>
+      <audio id="bgMusic" src="./music.MP3" loop preload="auto"></audio>
 	<button type="button" class="audio-btn" id="audioToggleBtn" aria-pressed="false">
 	<span id="audioBtnText">PLAY</span>
 </button>
@@ -978,11 +978,16 @@ if (bgMusic) {
 if (audioBtn && bgMusic) {
   audioBtn.addEventListener("click", () => {
     if (bgMusic.paused) {
+      if (audioHint) audioHint.textContent = "Loading music...";
       bgMusic.play().then(() => {
         audioBtnText.textContent = "PAUSE";
         audioBtn.setAttribute("aria-pressed", "true");
         if (audioHint) audioHint.textContent = "Music playing";
-      }).catch(() => {});
+      }).catch((err) => {
+        const code = bgMusic.error ? " (Error " + bgMusic.error.code + ")" : "";
+        if (audioHint) audioHint.textContent = "Could not play audio" + code;
+        console.error(err);
+      });
     } else {
       bgMusic.pause();
       audioBtnText.textContent = "PLAY";
