@@ -1170,17 +1170,57 @@ document.querySelectorAll('.navinner a[href^="#"], .back-to-top[href^="#"]').for
   });
 });
 
-const sections = navLinks.map(l => document.querySelector(l.getAttribute("href"))).filter(Boolean);
-window.addEventListener("scroll", () => {
-  const scrollPos = window.scrollY + (navEl ? navEl.offsetHeight : 54) + 24;
-  let current = sections[0];
-  for (const sec of sections) {
-    if (sec.offsetTop <= scrollPos) current = sec;
-  }
-  if (current) {
-    navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + current.id));
-  }
-}, { passive: true });
+// Center active nav pill automatically during manual scrolling (iOS Safari & Android Chrome)
+const sections = navLinks
+  .map(l => document.querySelector(l.getAttribute("href")))
+  .filter(Boolean);
+
+let isClickScrolling = false;
+let clickScrollTimer = null;
+
+function centerNavLink(link) {
+  if (!navInner || !link) return;
+  const targetLeft = link.offsetLeft - (navInner.clientWidth / 2) + (link.offsetWidth / 2);
+  navInner.scrollTo({
+    left: Math.max(0, targetLeft),
+    behavior: "smooth"
+  });
+}
+
+function setActiveNav(id) {
+  navLinks.forEach(a => {
+    const isMatch = a.getAttribute("href") === "#" + id;
+    a.classList.toggle("is-active", isMatch);
+    if (isMatch) {
+      centerNavLink(a);
+    }
+  });
+}
+
+// Pause observer briefly while a tap-scroll animation finishes
+navLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    isClickScrolling = true;
+    clearTimeout(clickScrollTimer);
+    clickScrollTimer = setTimeout(() => { isClickScrolling = false; }, 850);
+  });
+});
+
+// Track whichever section is currently in the middle of the phone screen
+const sectionObserver = new IntersectionObserver((entries) => {
+  if (isClickScrolling) return;
+  entries.forEach(entry => {
+    if (entry.isIntersecting && entry.target.id) {
+      setActiveNav(entry.target.id);
+    }
+  });
+}, {
+  root: null,
+  rootMargin: "-40% 0px -45% 0px",
+  threshold: 0
+});
+
+sections.forEach(sec => sectionObserver.observe(sec));
 </script>
 
 </body>
