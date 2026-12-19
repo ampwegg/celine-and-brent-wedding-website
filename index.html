@@ -1021,6 +1021,51 @@ footer .footer-date{
     font-size: 0.94rem !important;
     line-height: 1.3 !important;
   }
+    /* Wedding Timeline — Distinct Header Separation & Full-Height Bottom Fit */
+  #timeline {
+    min-height: calc(100dvh - var(--nav-height, 54px) + 52px) !important;
+    padding: 18px 0 64px !important;
+    justify-content: space-between !important;
+  }
+
+  #timeline > .wrap {
+    width: 96% !important;
+    min-height: calc(100dvh - var(--nav-height, 54px) - 24px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  #timeline .section-title {
+    font-family: "Citadel Script Std", "Pinyon Script", cursive !important;
+    font-size: clamp(38px, 9.5vw, 50px) !important;
+    margin-bottom: 16px !important;
+  }
+
+  #timeline .timeline-lockup {
+    width: 100% !important;
+    max-width: 340px !important;
+    flex: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 4px auto !important;
+  }
+
+  #timeline .timeline-lockup img {
+    max-height: calc(100dvh - var(--nav-height, 54px) - 118px) !important;
+    width: auto !important;
+    max-width: 96% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  #timeline .section-intro {
+    margin: 24px auto 0 !important;
+    font-size: 0.94rem !important;
+    line-height: 1.3 !important;
+  }
 
 </style>
 
