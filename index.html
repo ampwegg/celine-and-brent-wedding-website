@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f2eb">
+<meta name="theme-color" content="#ffffff">
 <title>Celine & Brent — January 23, 2027</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
 /* Local Aniyah font for the footer ampersand */
 @font-face{
@@ -19,8 +19,17 @@
   font-display:swap;
 }
 
+/* Local Citadel Script Std font for all section titles */
+@font-face{
+  font-family:"Citadel Script Std";
+  src:url("Citadel Script Std Regular.otf") format("opentype");
+  font-weight:normal;
+  font-style:normal;
+  font-display:swap;
+}
+
 :root{
-  --paper:#f5f2eb;
+  --paper:#ffffff;
   --paper2:#fbf9f5;
   --gold:#9e8249;
   --gold-dark:#7d6435;
@@ -28,26 +37,23 @@
   --ink:#3d3831;
   --muted:#5f584e;
   --line:#d5ccb9;
+  --nav-height:54px;
+  --section-vh:calc(100dvh - 54px);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;font-size:18px}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:var(--nav-height);
+  font-size:18px;
+}
 body{
   margin:0;
-  background:var(--paper);
+  background:#ffffff;
   color:var(--ink);
   font-family:"Cormorant Garamond",Georgia,serif;
   font-weight:500;
   line-height:1.6;
   letter-spacing:.04em;
-}
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.2;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
-  z-index:-1;
 }
 a{color:inherit}
 .wrap{width:min(1100px,calc(100% - 36px));margin:auto}
@@ -62,25 +68,25 @@ a{color:inherit}
 .script{font-family:"Pinyon Script",cursive;color:var(--gold);font-weight:400}
 .serif{font-family:"Cormorant Garamond",serif}
 
-/* Account for sticky nav height when jumping to #id anchors */
 section[id],
-header[id]{
-  scroll-margin-top:76px;
+footer[id]{
+  scroll-margin-top:var(--nav-height);
 }
 
-/* Navigation */
+/* Navigation — Single-Line Sideways Scroll on Mobile with Clear Scroll Cue */
 nav{
   position:sticky;
   top:0;
-  z-index:10;
-  padding:16px 12px;
-  background:rgba(245,242,235,0.95);
+  z-index:20;
+  padding:14px 12px;
+  background:rgba(255,255,255,0.97);
   border-bottom:1px solid var(--line);
   backdrop-filter:blur(6px);
 }
 .navinner{
   display:flex;
   justify-content:center;
+  align-items:center;
   gap:18px 26px;
   flex-wrap:wrap;
 }
@@ -92,27 +98,63 @@ nav{
   letter-spacing:.16em;
   text-transform:uppercase;
   color:var(--ink);
+  white-space:nowrap;
   transition:.2s;
 }
-.navinner a:hover{color:var(--gold-dark)}
-
-/* Hero */
-.hero{
-  display:grid;
-  place-items:center;
-  text-align:center;
-  padding:36px 20px 28px;
-  background:transparent;
+.navinner a:hover,
+.navinner a.is-active{
+  color:var(--gold-dark);
 }
-.hero-lockup{
+.nav-scroll-hint{
+  display:none;
+}
+
+/* Uniform Continuous White Sections */
+section,
+.details-section,
+.bg-white,
+.bg-champagne,
+.countdown,
+.rsvp,
+footer{
+  background:#ffffff;
+  border:none;
+}
+section{
+  min-height:var(--section-vh);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:64px 0;
+  text-align:center;
+}
+.section-title{
+  font:400 clamp(44px,6.5vw,66px) "Citadel Script Std","Pinyon Script",cursive;
+  color:var(--gold);
+  margin:0 0 10px;
+  line-height:1.15;
+}
+.section-intro{
+  font:500 1.28rem "Cormorant Garamond",serif;
+  letter-spacing:.04em;
+  color:var(--muted);
+  max-width:680px;
+  margin:0 auto 28px;
+  line-height:1.5;
+}
+.details-section .section-intro{margin-bottom:18px}
+
+/* Combined Hero & Countdown */
+.hero-compact{
   display:inline-flex;
   flex-direction:column;
   align-items:center;
-  gap:14px;
+  gap:8px;
+  margin-bottom:4px;
 }
 .hero-monogram-img{
   display:block;
-  width:min(240px,62vw);
+  width:min(148px,36vw);
   height:auto;
   border:none;
   box-shadow:none;
@@ -120,67 +162,120 @@ nav{
 }
 .hero-date{
   font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:clamp(1.15rem,2.4vw,1.55rem);
+  font-size:clamp(0.95rem,2vw,1.25rem);
   font-weight:500;
-  letter-spacing:.46em;
+  letter-spacing:.42em;
   color:#b69d67;
-  padding-left:.46em;
+  padding-left:.42em;
   white-space:nowrap;
   line-height:1.2;
 }
 
-/* Sections */
-section{
-  padding:84px 0;
-  text-align:center;
-  border-top:1px solid var(--line);
+/* Moon & Thin Line Divider between Monogram and Countdown */
+.moon-divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  width:min(300px,72vw);
+  margin:16px auto 18px;
 }
-.section-title{
-  font:400 clamp(48px,7vw,68px) "Pinyon Script",cursive;
+.moon-divider::before,
+.moon-divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity:0.65;
+}
+.moon-divider svg{
+  width:18px;
+  height:18px;
   color:var(--gold);
-  margin:0 0 14px;
+  flex-shrink:0;
 }
-.section-intro{
-  font:500 1.35rem "Cormorant Garamond",serif;
-  letter-spacing:.04em;
-  color:var(--muted);
-  max-width:680px;
-  margin:0 auto 34px;
-  line-height:1.55;
-}
-.details-section{background:var(--paper)}
-.details-section .section-intro{margin-bottom:18px}
 
-/* Alternating Backgrounds */
-.bg-white{background:rgba(255,255,255,.38)}
-.bg-champagne{background:var(--paper)}
-
-/* Countdown */
-.countdown{
-  background:rgba(255,255,255,.38);
-  border-top:1px solid var(--line);
-}
 .timer{
   display:flex;
   justify-content:center;
-  gap:clamp(18px,5vw,56px);
+  gap:clamp(16px,4.5vw,52px);
   flex-wrap:wrap;
-  margin:35px auto 22px;
+  margin:20px auto 18px;
 }
-.unit{min-width:90px}
+.unit{min-width:76px}
 .num{
   display:block;
-  font:400 clamp(50px,8vw,74px) "Cormorant Garamond",serif;
+  font:400 clamp(44px,7.5vw,68px) "Cormorant Garamond",serif;
   color:var(--gold-dark);
   letter-spacing:.03em;
+  line-height:1.05;
 }
 .unit span:last-child{
   font-family:"Cinzel","Cormorant Garamond",serif;
-  font-size:0.82rem;
+  font-size:0.78rem;
   font-weight:500;
   letter-spacing:.2em;
   text-transform:uppercase;
   color:var(--muted);
+}
+
+/* Audio Toggle Button (Shows PAUSE by default, switches to PLAY on click) */
+.audio-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:18px;
+  padding:9px 22px;
+  background:#ffffff;
+  border:1px solid var(--gold);
+  border-radius:999px;
+  color:var(--gold-dark);
+  font-family:"Cinzel","Cormorant Garamond",serif;
+  font-size:0.74rem;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.audio-btn:hover{
+  background:var(--gold);
+  color:#ffffff;
+}
+.audio-btn svg{
+  width:13px;
+  height:13px;
+  fill:currentColor;
+}
+
+.audio-hint{
+  margin:7px 0 0;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-style:italic;
+  font-size:0.88rem;
+  font-weight:500;
+  letter-spacing:.06em;
+  color:var(--muted);
+}
+
+.back-to-top{
+  display:inline-block;
+  margin-top:26px;
+  font-family:"Cinzel","Cormorant Garamond",serif;
+  font-size:0.72rem;
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--muted);
+  border-bottom:1px solid var(--line);
+  padding-bottom:3px;
+  transition:color .2s ease, border-color .2s ease;
+}
+.back-to-top:hover{
+  color:var(--gold-dark);
+  border-color:var(--gold);
 }
 
 /* Details */
@@ -194,24 +289,24 @@ section{
 .detail{
   padding:40px 30px;
   border:1px solid var(--line);
-  background:rgba(255,255,255,.32);
+  background:#ffffff;
 }
 .detail h3{
   font:600 1.05rem "Cinzel","Cormorant Garamond",serif;
   letter-spacing:.2em;
   text-transform:uppercase;
   color:var(--gold-dark);
-  margin:10px 0;
+  margin:4px 0 12px;
 }
 .detail .place{
   font:600 1.8rem "Cormorant Garamond",serif;
   line-height:1.25;
-  margin:16px 0;
+  margin:12px 0;
   color:var(--ink);
 }
 .detail p{
   font-size:1.05rem;
-  line-height:1.75;
+  line-height:1.7;
   color:var(--muted);
   margin:8px 0 18px;
 }
@@ -228,14 +323,11 @@ section{
   padding-bottom:6px;
 }
 
-/* Seamless Borderless Timeline Lockup */
+/* Seamless Borderless Timeline & Section Lockups */
 .timeline-lockup{
   max-width:440px;
   margin:0 auto;
   background:transparent;
-  border:none;
-  box-shadow:none;
-  padding:0;
 }
 .timeline-lockup img{
   display:block;
@@ -243,20 +335,12 @@ section{
   max-height:68vh;
   object-fit:contain;
   height:auto;
-  border:none;
-  box-shadow:none;
-  background:transparent;
-  mix-blend-mode:multiply;
+  margin:0 auto;
 }
-
-/* Seamless Borderless Section Lockups (Dress, Entourage, Seating, Menu) */
 .seamless-lockup{
   max-width:720px;
   margin:0 auto;
   background:transparent;
-  border:none;
-  box-shadow:none;
-  padding:0;
 }
 .seamless-lockup--narrow{
   max-width:640px;
@@ -265,13 +349,10 @@ section{
   display:block;
   width:100%;
   height:auto;
-  border:none;
-  box-shadow:none;
-  background:transparent;
-  mix-blend-mode:multiply;
+  margin:0 auto;
 }
 
-/* Entourage Text List — Exact Split Alignment */
+/* Entourage Text List */
 .entourage-list{
   max-width:760px;
   margin:0 auto;
@@ -282,94 +363,68 @@ section{
   text-transform:uppercase;
   line-height:1.55;
 }
-.entourage-block{
-  margin-bottom:22px;
-}
-.entourage-block:last-child{
-  margin-bottom:0;
-}
+.entourage-block{margin-bottom:22px}
+.entourage-block:last-child{margin-bottom:0}
 .entourage-pair{
   display:grid;
   grid-template-columns:1fr 1fr;
   column-gap:22px;
   align-items:baseline;
 }
-.entourage-left{
-  text-align:right;
-}
-.entourage-right{
-  text-align:left;
-}
-.entourage-center{
-  text-align:center;
-}
-.entourage-label{
-  font-weight:700;
-  color:var(--ink);
-}
-.entourage-name{
-  font-weight:400;
-  color:var(--ink);
-}
-.entourage-label-space{
-  margin-bottom:4px;
-}
-.entourage-line-gap{
-  margin-top:4px;
-}
+.entourage-left{text-align:right}
+.entourage-right{text-align:left}
+.entourage-center{text-align:center}
+.entourage-label{font-weight:700;color:var(--ink)}
+.entourage-name{font-weight:400;color:var(--ink)}
+.entourage-label-space{margin-bottom:4px}
+.entourage-line-gap{margin-top:4px}
 
-/* Gentle Reminders */
-.reminders-box{
-  max-width:780px;
-  margin:28px auto 0;
-  padding:40px 34px;
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.38);
+/* Borderless Gentle Reminders — Integrated Clean Flow */
+.reminders-list{
+  max-width:680px;
+  margin:12px auto 0;
   text-align:center;
-  font-family:"Cormorant Garamond",serif;
+  font-family:"Cormorant Garamond",Georgia,serif;
 }
 .reminder-item{
-  padding:22px 0;
-  border-bottom:1px solid var(--line);
+  margin-bottom:24px;
 }
 .reminder-item:last-child{
-  border-bottom:none;
-  padding-bottom:6px;
+  margin-bottom:0;
 }
 .reminder-heading{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:14px;
-  margin-bottom:14px;
-  font-family:"Cormorant Garamond",serif;
-  font-size:1.2rem;
+  gap:10px;
+  margin-bottom:6px;
+  font-family:"Cinzel","Cormorant Garamond",serif;
+  font-size:0.96rem;
   font-weight:600;
-  letter-spacing:.18em;
+  letter-spacing:.2em;
   text-transform:uppercase;
   color:var(--gold-dark);
 }
 .reminder-icon{
-  width:42px;
-  height:42px;
+  width:28px;
+  height:28px;
   object-fit:contain;
   flex-shrink:0;
 }
-.reminders-box p{
-  font-family:"Cormorant Garamond",serif;
-  font-size:1.18rem;
+.reminders-list p{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:0.98rem;
   font-weight:500;
-  line-height:1.7;
+  line-height:1.55;
   letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--ink);
-  margin:0 auto 14px;
-  max-width:660px;
+  margin:0 auto 4px;
+  max-width:620px;
 }
-.reminders-box p:last-child{margin-bottom:0}
+.reminders-list p:last-child{margin-bottom:0}
 
 /* RSVP */
-.rsvp{background:#eeeae1;border-top:1px solid var(--line)}
 .submit{
   font-family:"Cinzel","Cormorant Garamond",serif;
   display:inline-block;
@@ -398,154 +453,241 @@ section{
   margin:22px auto 0;
 }
 
-footer{padding:56px 20px;text-align:center;border-top:1px solid var(--line)}
+/* Full-Page Sized Footer */
+footer{
+  min-height:var(--section-vh);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:48px 20px;
+  text-align:center;
+  background:#ffffff;
+}
 footer .script{
-  font-size:clamp(56px, 11vw, 76px);
-  line-height:1.15;
+  font-family:"Aniyah","Pinyon Script",cursive;
+  font-weight:400;
+  font-size:clamp(46px, 10vw, 72px);
+  line-height:1.25;
 }
 footer .amp{
-  font-family:"Aniyah","Cormorant Garamond",Georgia,serif;
-  font-style:italic;
+  font-family:"Aniyah","Pinyon Script",cursive;
+  font-style:normal;
   font-weight:400;
-  font-size:0.48em;
-  vertical-align:0.16em;
+  font-size:0.52em;
+  vertical-align:0.14em;
   padding:0 0.14em;
 }
 footer p{
   font-family:"Cinzel","Cormorant Garamond",serif;
-  font-size:0.82rem;
+  font-size:0.86rem;
   font-weight:500;
-  letter-spacing:.2em;
+  letter-spacing:.24em;
   color:var(--muted);
   text-transform:uppercase;
   margin:0;
 }
 footer .save-date{
-  margin-top:8px;
+  margin-top:14px;
 }
 footer .footer-date{
-  margin-top:6px;
-  letter-spacing:.28em;
+  margin-top:8px;
+  letter-spacing:.32em;
   color:var(--gold-dark);
 }
 
-:root {
-  --nav-height: 76px;
-  --section-vh: calc(100dvh - 76px);
-}
-
-html {
-  scroll-padding-top: var(--nav-height);
-}
-
-section[id],
-header[id] {
-  scroll-margin-top: var(--nav-height);
-}
-
+/* Mobile Portrait & Single-Line Sideways Scrollable Nav */
 @media (max-width: 900px) {
   html { font-size: 16px; }
-  nav { padding: 10px 8px; }
-  .navinner { gap: 6px 12px; }
-  .navinner a { font-size: 0.72rem; letter-spacing: .1em; padding: 3px 4px; }
 
-  .hero { padding: 28px 16px 36px; }
-
-  /* Lock every section to the exact visible browser height below the sticky nav */
-  section {
-    min-height: var(--section-vh);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 18px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+  nav {
+    padding: 0;
+    overflow: hidden;
   }
 
-  /* Prevent double-thick borders between stacked sections */
-  section + section {
-    border-top: none;
+  .navinner {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 10px 54px 10px 14px;
+  }
+  .navinner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navinner a {
+    flex: 0 0 auto;
+    font-size: 0.74rem;
+    letter-spacing: .12em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .navinner a.is-active {
+    border-color: var(--line);
+    background: #fbf9f5;
+    color: var(--gold-dark);
+    font-weight: 600;
+  }
+
+  /* Prominent right-edge fade + animated arrow cue indicating sideways scroll */
+  .nav-scroll-hint {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.95) 36%, #ffffff 100%);
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .nav-scroll-hint.is-hidden {
+    opacity: 0;
+  }
+  .nav-scroll-hint span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: #ffffff;
+    color: var(--gold-dark);
+    font-family: "Cinzel", serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    animation: navNudge 1.5s ease-in-out infinite;
+  }
+
+  @keyframes navNudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(3px); }
+  }
+
+  /* Lock every section & footer to the exact visible screen height */
+  section,
+  footer {
+    min-height: var(--section-vh);
+    padding: 16px 0;
   }
 
   .section-title {
-    font-size: clamp(34px, 7.5vw, 50px);
+    font-size: clamp(32px, 7.2vw, 48px);
     margin-bottom: 4px;
   }
 
   .section-intro {
-    font-size: clamp(0.92rem, 3.5vw, 1.1rem);
+    font-size: clamp(0.9rem, 3.4vw, 1.08rem);
     margin-bottom: 12px;
     line-height: 1.35;
   }
 
-  /* Scale tall graphics so they fit comfortably inside the framed screen */
+  /* Combined Hero + Countdown fit on one mobile screen */
+  .hero-monogram-img {
+    width: min(116px, 30vw);
+  }
+  .hero-date {
+    font-size: 0.92rem;
+    letter-spacing: .38em;
+    padding-left: .38em;
+  }
+  .moon-divider {
+    margin: 10px auto 12px;
+  }
+  .timer {
+    gap: 14px 20px;
+    margin: 12px auto 12px;
+  }
+  .unit { min-width: 64px; }
+  .num { font-size: clamp(36px, 8.5vw, 52px); }
+  .unit span:last-child { font-size: 0.68rem; letter-spacing: .16em; }
+  .countdown .eyebrow { font-size: 0.7rem; letter-spacing: .16em; }
+  .audio-btn { margin-top: 14px; padding: 7px 18px; font-size: 0.68rem; }
+
+  /* Graphics fit cleanly without overlapping */
   .timeline-lockup img,
   .seamless-lockup img {
-    max-height: calc(var(--section-vh) - 135px);
+    max-height: calc(var(--section-vh) - 130px);
     width: auto;
     max-width: 100%;
-    margin: 0 auto;
     object-fit: contain;
   }
 
-  /* Compact spacing for text-heavy sections so nothing spills past the bottom border */
-  .details-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
-  .detail { padding: 14px 12px; }
-  .detail h3 { margin: 4px 0; font-size: 0.9rem; }
-  .detail .place { font-size: 1.25rem; margin: 6px 0; }
-  .detail p { font-size: 0.88rem; line-height: 1.35; margin: 4px 0 6px; }
+  /* Details cards */
+  .details-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 8px; }
+  .detail { padding: 16px 14px; }
+  .detail h3 { margin: 2px 0 8px; font-size: 0.92rem; }
+  .detail .place { font-size: 1.28rem; margin: 6px 0; }
+  .detail p { font-size: 0.9rem; line-height: 1.35; margin: 4px 0 8px; }
   .detail a { margin-top: 4px; font-size: 0.75rem; padding-bottom: 3px; }
 
+  /* Entourage compact fit */
   .entourage-list { font-size: 0.7rem; letter-spacing: .05em; line-height: 1.26; }
   .entourage-block { margin-bottom: 8px; }
   .entourage-pair { column-gap: 10px; }
 
-  .reminders-box { margin-top: 8px; padding: 12px 12px; }
-  .reminder-item { padding: 8px 0; }
-  .reminder-heading { font-size: 0.88rem; margin-bottom: 4px; gap: 8px; }
-  .reminder-icon { width: 22px; height: 22px; }
-  .reminders-box p { font-size: 0.78rem; line-height: 1.32; margin-bottom: 4px; }
+  /* Borderless Gentle Reminders compact fit */
+  .reminders-list { margin-top: 8px; }
+  .reminder-item { margin-bottom: 14px; }
+  .reminder-heading { font-size: 0.82rem; margin-bottom: 4px; gap: 7px; }
+  .reminder-icon { width: 20px; height: 20px; }
+  .reminders-list p { font-size: 0.74rem; line-height: 1.34; letter-spacing: .05em; margin-bottom: 4px; }
 }
 
 @media (max-width: 920px) and (orientation: landscape) {
-  section {
+  section,
+  footer {
     min-height: var(--section-vh);
     padding: 12px 0;
   }
   .details-grid { grid-template-columns: 1fr 1fr; }
   .timeline-lockup img,
   .seamless-lockup img {
-    max-height: calc(var(--section-vh) - 105px);
+    max-height: calc(var(--section-vh) - 100px);
   }
 }
 </style>
 </head>
+
 <body>
 
 <nav>
-  <div class="navinner">
+  <div class="navinner" id="navInner">
     <a href="#countdown">Countdown</a>
     <a href="#details">The Details</a>
     <a href="#timeline">Timeline</a>
     <a href="#dress">Dress Code</a>
     <a href="#entourage">Entourage</a>
     <a href="#seating">Seating Arrangement</a>
-    <a href="#menu">Menu</a>
     <a href="#reminders">Reminders</a>
     <a href="#rsvp">RSVP</a>
   </div>
+  <div class="nav-scroll-hint" id="navScrollHint" aria-hidden="true"><span>&#8250;</span></div>
 </nav>
-
-<header class="hero" id="top">
-  <div class="hero-lockup" aria-label="B &amp; C — 01 . 23 . 2027">
-    <img class="hero-monogram-img" src="bc-monogram.png" alt="B and C monogram">
-    <div class="hero-date">01 . 23 . 2027</div>
-  </div>
-</header>
 
 <main>
   <section class="countdown" id="countdown">
     <div class="wrap">
+      <div class="hero-compact" aria-label="B &amp; C — 01 . 23 . 2027">
+        <img class="hero-monogram-img" src="bc-monogram.png" alt="B and C monogram">
+        <div class="hero-date">01 . 23 . 2027</div>
+      </div>
+
+      <div class="moon-divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </div>
+
       <h2 class="section-title">Counting the moments</h2>
       <p class="section-intro">Until we begin our forever together.</p>
       <div class="timer" aria-live="off">
@@ -555,6 +697,14 @@ header[id] {
         <div class="unit"><span class="num" id="seconds">—</span><span>Seconds</span></div>
       </div>
       <p class="eyebrow">January 23, 2027 · 3:45 PM · Manila time (UTC+8)</p>
+
+      <!-- Replace "your-music.mp3" with your actual audio filename -->
+      <audio id="bgMusic" src="Anyone Audio(1).mp3" loop preload="none"></audio>
+	<button type="button" class="audio-btn" id="audioToggleBtn" aria-pressed="false">
+	<span id="audioBtnText">PLAY</span>
+</button>
+<p class="audio-hint" id="audioHint">Press to play our music</p>
+
     </div>
   </section>
 
@@ -564,18 +714,16 @@ header[id] {
       <p class="section-intro">We would be honored to have you with us as we celebrate our marriage.</p>
       <div class="details-grid">
         <article class="detail">
-          <div class="eyebrow">The Ceremony · 3:45 PM</div>
           <h3>Ceremony</h3>
           <div class="place">Basilica Minore San Sebastian<br>Our Lady of Mount Carmel</div>
-          <p>Plaza del Carmen<br>Quiapo, Manila</p>
-          <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Basilica+Minore+San+Sebastian+Manila">View on Google Maps</a>
+          <p>Plaza del Carmen, Quiapo, Manila</p>
+          <a target="_blank" rel="noopener" href="https://google.com">View on Google Maps</a>
         </article>
         <article class="detail">
-          <div class="eyebrow">The Celebration</div>
           <h3>Reception</h3>
           <div class="place">Lola Café<br>S Maison</div>
           <p>Pasay City</p>
-          <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lola+Cafe+S+Maison+Pasay">View on Google Maps</a>
+          <a target="_blank" rel="noopener" href="https://google.com">View on Google Maps</a>
         </article>
       </div>
     </div>
@@ -736,7 +884,7 @@ header[id] {
     </div>
   </section>
 
-  <section class="seamless-section bg-white" id="menu">
+  <!--<section class="seamless-section bg-white" id="menu">
     <div class="wrap">
       <h2 class="section-title">Menu</h2>
       <p class="section-intro">A feast prepared for our celebration at Lola Café.</p>
@@ -744,7 +892,7 @@ header[id] {
         <img src="menu.png" alt="Wedding Menu">
       </div>
     </div>
-  </section>
+  </section> -->
 
   <section class="bg-champagne" id="reminders">
     <div class="wrap">
@@ -793,8 +941,8 @@ header[id] {
   <div class="script">Celine <span class="amp">&amp;</span> Brent</div>
   <p class="save-date">Save The Date!</p>
   <p class="footer-date">01 · 23 · 2027</p>
+  <a href="#countdown" class="back-to-top">Back to top &#8593;</a>
 </footer>
-
 
 <script>
 // 3:45 PM on January 23, 2027 in Manila (UTC+8) = 2027-01-23T07:45:00Z
@@ -813,30 +961,115 @@ function tick(){
 tick();
 setInterval(tick,1000);
 
-// Exact top-to-bottom border viewport framing on mobile portrait & landscape
-const navEl = document.querySelector("nav");
-function syncViewportBounds() {
-  const navH = navEl ? Math.ceil(navEl.getBoundingClientRect().height) : 76;
-  const visibleH = Math.max(320, window.innerHeight - navH);
-  document.documentElement.style.setProperty("--nav-height", navH + "px");
-  document.documentElement.style.setProperty("--section-vh", visibleH + "px");
-  return navH;
-}
-syncViewportBounds();
-window.addEventListener("resize", syncViewportBounds);
-window.addEventListener("orientationchange", () => setTimeout(syncViewportBounds, 180));
+// Audio toggle: updates button (PLAY/PAUSE) and caption dynamically
+const bgMusic = document.getElementById("bgMusic");
+const audioBtn = document.getElementById("audioToggleBtn");
+const audioBtnText = document.getElementById("audioBtnText");
+const audioHint = document.getElementById("audioHint");
 
-document.querySelectorAll('.navinner a[href^="#"]').forEach(link => {
+if (bgMusic) {
+  bgMusic.loop = true;
+  bgMusic.addEventListener("ended", () => {
+    bgMusic.currentTime = 0;
+    bgMusic.play().catch(() => {});
+  });
+}
+
+if (audioBtn && bgMusic) {
+  audioBtn.addEventListener("click", () => {
+    if (bgMusic.paused) {
+      bgMusic.play().then(() => {
+        audioBtnText.textContent = "PAUSE";
+        audioBtn.setAttribute("aria-pressed", "true");
+        if (audioHint) audioHint.textContent = "Music playing";
+      }).catch(() => {});
+    } else {
+      bgMusic.pause();
+      audioBtnText.textContent = "PLAY";
+      audioBtn.setAttribute("aria-pressed", "false");
+      if (audioHint) audioHint.textContent = "Press to play our music";
+    }
+  });
+}
+
+// Viewport framing, sideways nav scroll cue & initial nudge
+const navEl = document.querySelector("nav");
+const navInner = document.getElementById("navInner");
+const navScrollHint = document.getElementById("navScrollHint");
+const navLinks = Array.from(document.querySelectorAll('.navinner a[href^="#"]'));
+
+document.querySelectorAll('.navinner a[href^="#"], .back-to-top[href^="#"]').forEach(link => {
   link.addEventListener("click", (e) => {
     const targetSection = document.querySelector(link.getAttribute("href"));
     if (!targetSection) return;
     e.preventDefault();
+    if (link.closest(".navinner")) {
+      navLinks.forEach(a => a.classList.remove("is-active"));
+      link.classList.add("is-active");
+      link.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
     const offset = syncViewportBounds();
     const topPos = Math.round(targetSection.getBoundingClientRect().top + window.scrollY - offset);
     window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
     history.pushState(null, "", link.getAttribute("href"));
   });
 });
+
+
+function syncViewportBounds() {
+  const navH = navEl ? Math.ceil(navEl.getBoundingClientRect().height) : 54;
+  const visibleH = Math.max(320, window.innerHeight - navH);
+  document.documentElement.style.setProperty("--nav-height", navH + "px");
+  document.documentElement.style.setProperty("--section-vh", visibleH + "px");
+  updateNavHint();
+  return navH;
+}
+
+function updateNavHint() {
+  if (!navInner || !navScrollHint) return;
+  const maxScroll = navInner.scrollWidth - navInner.clientWidth;
+  navScrollHint.classList.toggle("is-hidden", maxScroll <= 6 || navInner.scrollLeft >= maxScroll - 8);
+}
+
+syncViewportBounds();
+window.addEventListener("resize", syncViewportBounds);
+window.addEventListener("orientationchange", () => setTimeout(syncViewportBounds, 180));
+if (navInner) {
+  navInner.addEventListener("scroll", updateNavHint, { passive: true });
+  setTimeout(() => {
+    if (navInner.scrollWidth > navInner.clientWidth) {
+      navInner.scrollTo({ left: 48, behavior: "smooth" });
+      setTimeout(() => navInner.scrollTo({ left: 0, behavior: "smooth" }), 550);
+    }
+  }, 600);
+}
+
+navLinks.forEach(link => {
+  link.addEventListener("click", (e) => {
+    const targetSection = document.querySelector(link.getAttribute("href"));
+    if (!targetSection) return;
+    e.preventDefault();
+    navLinks.forEach(a => a.classList.remove("is-active"));
+    link.classList.add("is-active");
+    link.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    const offset = syncViewportBounds();
+    const topPos = Math.round(targetSection.getBoundingClientRect().top + window.scrollY - offset);
+    window.scrollTo({ top: Math.max(0, topPos), behavior: "smooth" });
+    history.pushState(null, "", link.getAttribute("href"));
+  });
+});
+
+const sections = navLinks.map(l => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+window.addEventListener("scroll", () => {
+  const scrollPos = window.scrollY + (navEl ? navEl.offsetHeight : 54) + 24;
+  let current = sections[0];
+  for (const sec of sections) {
+    if (sec.offsetTop <= scrollPos) current = sec;
+  }
+  if (current) {
+    navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + current.id));
+  }
+}, { passive: true });
 </script>
 </body>
 </html>
