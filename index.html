@@ -139,7 +139,7 @@ section{
   letter-spacing:.04em;
   color:var(--muted);
   max-width:680px;
-  margin:0 auto 28px;
+  margin:22px auto 0;
   line-height:1.5;
 }
 .details-section .section-intro{margin-bottom:18px}
@@ -318,8 +318,8 @@ section{
   text-align:center;
 }
 .detail{
-  padding:40px 30px;
-  border:1px solid var(--line);
+  padding:32px 24px;
+  border:none;
   background:#ffffff;
 }
 .detail h3{
@@ -763,7 +763,7 @@ footer .footer-date{
 <nav>
   <div class="navinner" id="navInner">
     <a href="#countdown">Countdown</a>
-    <a href="#details">The Details</a>
+    <a href="#details">Details</a>
     <a href="#timeline">Timeline</a>
     <a href="#dress">Dress Code</a>
     <a href="#entourage">Entourage</a>
@@ -816,12 +816,11 @@ footer .footer-date{
   <section class="details-section" id="details">
     <div class="wrap">
       <h2 class="section-title">The Wedding Day</h2>
-      <p class="section-intro">We would be honored to have you with us as we celebrate our marriage.</p>
       <div class="details-grid">
         <article class="detail">
           <h3>Ceremony</h3>
           <div class="place">Basilica Minore San Sebastian<br>Our Lady of Mount Carmel</div>
-          <p>Plaza del Carmen, Quiapo, Manila</p>
+          <p>Plaza del Carmen, Quiapo, Manila<br>3:45 PM</p>
           <a target="_blank" rel="noopener" href="https://google.com">View on Google Maps</a>
         </article>
         <article class="detail">
@@ -831,33 +830,35 @@ footer .footer-date{
           <a target="_blank" rel="noopener" href="https://google.com">View on Google Maps</a>
         </article>
       </div>
+      <p class="section-intro">We would be honored to have you with us as we celebrate our marriage.</p>
     </div>
   </section>
 
   <section class="timeline-section bg-white" id="timeline">
     <div class="wrap">
       <h2 class="section-title">Wedding Timeline</h2>
-      <p class="section-intro">A few moments we'll share together.</p>
       <div class="timeline-lockup">
         <img src="WEDDING.TIMELINE.PNG.NEW.png" alt="Wedding Timeline">
       </div>
+	  <p class="section-intro">A few moments we'll share together.</p>
     </div>
   </section>
 
   <section class="seamless-section bg-champagne" id="dress">
     <div class="wrap">
       <h2 class="section-title">Dress Code</h2>
-      <p class="section-intro">Kindly celebrate with us in these colors.</p>
+      
       <div class="seamless-lockup">
         <img src="DRESS.CODE.PNG.NEW.png" alt="Dress Code — Ladies Champagne, Gents Gray Silver">
       </div>
+	  <p class="section-intro">Kindly celebrate with us in these colors.</p>
     </div>
   </section>
 
   <section class="seamless-section bg-white" id="entourage">
     <div class="wrap">
       <h2 class="section-title">The Entourage</h2>
-      <p class="section-intro">With our dearest family and friends standing beside us.</p>
+      
       <!--
       <div class="seamless-lockup">
         <img src="entourage.png" alt="The Entourage">
@@ -976,6 +977,7 @@ footer .footer-date{
           </div>
         </div>
       </div>
+	  <p class="section-intro">With our dearest family and friends standing beside us.</p>
     </div>
   </section>
 
@@ -984,7 +986,7 @@ footer .footer-date{
       <h2 class="section-title">Seating Arrangement</h2>
       <p class="section-intro">Find your seat as we dine and celebrate together.</p>
       <div class="seamless-lockup seamless-lockup--narrow">
-        <img src="SEATINGNEW.PNG" alt="Seating Arrangement">
+        <img src="SEATINGNEW.png" alt="Seating Arrangement">
       </div>
     </div>
   </section>
