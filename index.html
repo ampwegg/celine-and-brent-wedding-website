@@ -1075,11 +1075,19 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-// 2. Audio Toggle & Guaranteed Auto-Loop
+// 2. Audio Toggle, Auto-Loop & Pause When Leaving Tab/App
 const bgMusic = document.getElementById("bgMusic");
 const audioBtn = document.getElementById("audioToggleBtn");
 const audioBtnText = document.getElementById("audioBtnText");
 const audioHint = document.getElementById("audioHint");
+
+function pauseMusicAndResetUI() {
+  if (!bgMusic || bgMusic.paused) return;
+  bgMusic.pause();
+  if (audioBtnText) audioBtnText.textContent = "PLAY";
+  if (audioBtn) audioBtn.setAttribute("aria-pressed", "false");
+  if (audioHint) audioHint.textContent = "Press to play our music";
+}
 
 if (bgMusic) {
   bgMusic.loop = true;
@@ -1103,13 +1111,17 @@ if (audioBtn && bgMusic) {
         console.error("Audio playback failed:", err);
       });
     } else {
-      bgMusic.pause();
-      if (audioBtnText) audioBtnText.textContent = "PLAY";
-      audioBtn.setAttribute("aria-pressed", "false");
-      if (audioHint) audioHint.textContent = "Press to play our music";
+      pauseMusicAndResetUI();
     }
   });
 }
+
+// Automatically pause when user switches tabs, minimizes browser, or locks phone
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    pauseMusicAndResetUI();
+  }
+});
 
 // 3. Viewport Framing, Sideways Nav Scroll Cue & Smooth Anchor Scroll
 const navEl = document.querySelector("nav");
