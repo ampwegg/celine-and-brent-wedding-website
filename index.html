@@ -724,55 +724,67 @@ footer .footer-date{
   .entourage-block { margin-bottom: 7px !important; }
   .entourage-pair { column-gap: 10px !important; }
 
-  /* Gentle Reminders */
+  /* Gentle Reminders — Full-Height Vertical Distribution (Zero White Gaps & Zero Next-Section Peek) */
+  #reminders > .wrap {
+    width: 92% !important;
+    min-height: calc(var(--section-vh) - 24px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+    padding: 8px 0 !important;
+  }
   #reminders .section-title {
-    font-size: clamp(34px, 8vw, 46px) !important;
-    margin-bottom: 8px !important;
+    font-family: "Citadel Script Std", "Pinyon Script", cursive !important;
+    font-size: clamp(40px, 10vw, 52px) !important;
+    margin-bottom: 4px !important;
   }
   .reminders-list,
   .reminders-box {
-    max-width: 95% !important;
+    width: 100% !important;
+    max-width: 100% !important;
     margin: 0 auto !important;
     padding: 0 !important;
     border: none !important;
     background: transparent !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
   }
   .reminder-item {
-    margin-bottom: 10px !important;
-    padding: 0 !important;
+    margin: 0 !important;
+    padding: 4px 0 !important;
     border: none !important;
-  }
-  .reminder-item:last-child {
-    margin-bottom: 0 !important;
   }
   .reminder-heading {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 6px !important;
-    margin-bottom: 2px !important;
+    gap: 7px !important;
+    margin-bottom: 5px !important;
     font-family: "Cinzel", "Cormorant Garamond", serif !important;
-    font-size: clamp(0.72rem, 2.9vw, 0.82rem) !important;
+    font-size: clamp(0.8rem, 3.2vw, 0.92rem) !important;
     font-weight: 700 !important;
-    letter-spacing: .12em !important;
-    line-height: 1.2 !important;
+    letter-spacing: .14em !important;
+    line-height: 1.25 !important;
     color: var(--gold-dark) !important;
   }
   .reminder-icon {
-    width: 16px !important;
-    height: 16px !important;
+    width: 19px !important;
+    height: 19px !important;
   }
   .reminders-list p,
   .reminders-box p {
     font-family: "Cormorant Garamond", Georgia, serif !important;
-    font-size: clamp(0.64rem, 2.55vw, 0.74rem) !important;
+    font-size: clamp(0.76rem, 3.05vw, 0.88rem) !important;
     font-weight: 400 !important;
-    line-height: 1.22 !important;
-    letter-spacing: .03em !important;
+    line-height: 1.38 !important;
+    letter-spacing: .04em !important;
     color: var(--gold-dark) !important;
-    margin: 0 auto 2px !important;
+    margin: 0 auto 4px !important;
     max-width: 100% !important;
   }
+
 }
 
   /* RSVP Mobile Balanced Layout */
@@ -1040,10 +1052,11 @@ footer .footer-date{
   <section class="seamless-section bg-champagne" id="seating">
     <div class="wrap">
       <h2 class="section-title">Seating Arrangement</h2>
-      <p class="section-intro">Find your seat as we dine and celebrate together.</p>
+      
       <div class="seamless-lockup seamless-lockup--narrow">
         <img src="SEATINGNEW.PNG" alt="Seating Arrangement">
       </div>
+	  <p class="section-intro">Find your seat as we dine and celebrate together.</p>
     </div>
   </section>
 
