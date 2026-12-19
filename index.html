@@ -858,6 +858,58 @@ footer .footer-date{
   }
 }
 </style>
+<style id="seating-fix">
+@media (max-width: 900px) {
+  /* Target Seating section by both #seating and its unique .seamless-lockup--narrow class */
+  #seating > .wrap,
+  section:has(.seamless-lockup--narrow) > .wrap {
+    width: 94% !important;
+    min-height: calc(var(--section-vh) - 16px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 8px 0 12px !important;
+  }
+
+  #seating .section-title,
+  section:has(.seamless-lockup--narrow) .section-title {
+    font-family: "Citadel Script Std", "Pinyon Script", cursive !important;
+    font-size: clamp(40px, 10vw, 52px) !important;
+    margin: 0 !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  #seating .seamless-lockup,
+  .seamless-lockup--narrow {
+    width: 100% !important;
+    flex: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: -28px auto !important;
+  }
+
+  #seating .seamless-lockup img,
+  .seamless-lockup--narrow img {
+    max-height: calc(var(--section-vh) - 64px) !important;
+    width: 96% !important;
+    max-width: 96% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  #seating .section-intro,
+  section:has(.seamless-lockup--narrow) .section-intro {
+    margin: 0 auto !important;
+    font-size: 0.92rem !important;
+    line-height: 1.3 !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+}
+</style>
 </head>
 
 <body>
