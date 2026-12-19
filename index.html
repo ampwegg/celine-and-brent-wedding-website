@@ -1117,17 +1117,28 @@ const navInner = document.getElementById("navInner");
 const navScrollHint = document.getElementById("navScrollHint");
 const navLinks = Array.from(document.querySelectorAll('.navinner a[href^="#"]'));
 
-function syncViewportBounds() {
+// Lock section height against iOS Safari URL bar resize jitter
+let lastViewportWidth = window.innerWidth;
+
+function syncViewportBounds(force = false) {
   const navH = navEl ? Math.ceil(navEl.getBoundingClientRect().height) : 54;
-  const viewportH = window.visualViewport ? Math.round(window.visualViewport.height) : window.innerHeight;
-  const visibleH = Math.max(300, viewportH - navH);
   document.documentElement.style.setProperty("--nav-height", navH + "px");
-  document.documentElement.style.setProperty("--section-vh", visibleH + "px");
+
+  // Only recalculate section height on initial load or actual orientation/width change
+  if (force || Math.abs(window.innerWidth - lastViewportWidth) > 20) {
+    lastViewportWidth = window.innerWidth;
+    const visibleH = Math.max(320, window.innerHeight - navH);
+    document.documentElement.style.setProperty("--section-vh", visibleH + "px");
+  }
+
   updateNavHint();
   return navH;
 }
-syncViewportBounds();
-window.addEventListener("resize", syncViewportBounds);
+
+syncViewportBounds(true);
+window.addEventListener("resize", () => syncViewportBounds(false));
+window.addEventListener("orientationchange", () => setTimeout(() => syncViewportBounds(true), 220));
+
 if (window.visualViewport) {
   window.visualViewport.addEventListener("resize", syncViewportBounds);
 }
