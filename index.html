@@ -1295,8 +1295,9 @@ footer .back-to-top{
     line-height: 1.3 !important;
     flex-shrink: 0 !important;
   }
-    /* 5. RSVP OVERRIDE: Match global full-screen buffer so Invitation Preview never peeks in */
-  #rsvp {
+      /* 5. RSVP & ENTOURAGE OVERRIDE: Match global full-screen buffer so the next section never peeks in */
+  #rsvp,
+  #entourage {
     min-height: calc(100lvh - var(--nav-height, 54px) + 90px) !important;
     padding: 14px 0 calc(100lvh - 100svh + 96px) !important;
     display: flex !important;
@@ -1304,14 +1305,15 @@ footer .back-to-top{
     justify-content: center !important;
   }
 
-  #rsvp .rsvp-wrap {
+  #rsvp .rsvp-wrap,
+  #entourage > .wrap {
     min-height: calc(100svh - var(--nav-height, 54px) - 32px) !important;
     max-height: calc(100svh - var(--nav-height, 54px) - 24px) !important;
     margin: 0 auto !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
-    gap: 1.25rem !important;
+    justify-content: space-between !important;
+    align-items: center !important;
   }
 }
 </style>
