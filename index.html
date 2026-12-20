@@ -533,18 +533,18 @@ footer{
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:center;
-  padding:48px 20px;
+  justify-content:space-between;
+  padding:56px 20px 36px;
   text-align:center;
   background:#ffffff;
 }
-
 footer .script{
   font-family:"Aniyah","Pinyon Script",cursive;
   font-weight:400;
   font-size:clamp(48px, 11vw, 76px);
   line-height:1.1;
   text-align:center;
+  margin-top:auto;
 }
 footer .footer-name{
   display:block;
@@ -559,6 +559,10 @@ footer .amp{
   margin:0.08em auto 1.5em;
   text-align:center;
 }
+footer .footer-meta{
+  margin:24px auto auto;
+  text-align:center;
+}
 footer p{
   font-family:"Cinzel","Cormorant Garamond",serif;
   font-size:0.86rem;
@@ -569,12 +573,15 @@ footer p{
   margin:0;
 }
 footer .save-date{
-  margin-top:14px;
+  margin-top:0;
 }
 footer .footer-date{
   margin-top:8px;
   letter-spacing:.32em;
   color:var(--gold-dark);
+}
+footer .back-to-top{
+  margin-top:18px;
 }
 
 /* Mobile-First iPhone & Android Full-Page Section Framing */
@@ -1090,6 +1097,27 @@ footer .footer-date{
   #entourage .entourage-pair { column-gap: 12px !important; }
   #entourage .section-intro { margin: 8px auto 0 !important; font-size: 0.92rem !important; line-height: 1.3 !important; }
 }
+
+  /* Footer (Save The Date) — Full-Height Mobile Fit & Bottom-Anchored Back-to-Top */
+  #save-the-date {
+    min-height: calc(100dvh - var(--nav-height, 54px) + 52px) !important;
+    padding: 28px 20px 68px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  #save-the-date .script {
+    margin-top: auto !important;
+  }
+  #save-the-date .footer-meta {
+    margin: 22px auto auto !important;
+  }
+  #save-the-date .back-to-top {
+    margin-top: 12px !important;
+    margin-bottom: 4px !important;
+  }
+
 </style>
 </head>
 
@@ -1397,10 +1425,15 @@ footer .footer-date{
     <span class="amp">&amp;</span>
     <span class="footer-name footer-name--bottom">Brent</span>
   </div>
-  <p class="save-date">Save The Date!</p>
-  <p class="footer-date">01 · 23 · 2027</p>
+
+  <div class="footer-meta">
+    <p class="save-date">Save The Date!</p>
+    <p class="footer-date">01 · 23 · 2027</p>
+  </div>
+
   <a href="#countdown" class="back-to-top">Back to top &#8593;</a>
 </footer>
+
 
 <script>
 // 1. Countdown Timer: 3:45 PM on January 23, 2027 in Manila (UTC+8) = 2027-01-23T07:45:00Z
