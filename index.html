@@ -909,22 +909,31 @@ footer .back-to-top{
 </style>
 <style id="seating-fix">
 @media (max-width: 900px) {
-  /* Target Seating section by both #seating and its unique .seamless-lockup--narrow class */
+  /* Extend #seating below Safari's bottom URL bar so Gentle Reminders never peeks in */
+  #seating,
+  section:has(.seamless-lockup--narrow) {
+    min-height: calc(100dvh - var(--nav-height, 54px) + 72px) !important;
+    padding: 14px 0 84px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
   #seating > .wrap,
   section:has(.seamless-lockup--narrow) > .wrap {
     width: 94% !important;
-    min-height: calc(var(--section-vh) - 16px) !important;
+    min-height: calc(100dvh - var(--nav-height, 54px) - 26px) !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
     align-items: center !important;
-    padding: 8px 0 12px !important;
+    padding: 0 !important;
   }
 
   #seating .section-title,
   section:has(.seamless-lockup--narrow) .section-title {
     font-family: "Citadel Script Std", "Pinyon Script", cursive !important;
-    font-size: clamp(40px, 10vw, 52px) !important;
+    font-size: clamp(38px, 9.5vw, 50px) !important;
     margin: 0 !important;
     position: relative !important;
     z-index: 2 !important;
@@ -937,21 +946,21 @@ footer .back-to-top{
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    margin: -28px auto !important;
+    margin: -18px auto !important;
   }
 
   #seating .seamless-lockup img,
   .seamless-lockup--narrow img {
-    max-height: calc(var(--section-vh) - 64px) !important;
-    width: 96% !important;
-    max-width: 96% !important;
+    max-height: calc(100dvh - var(--nav-height, 54px) - 96px) !important;
+    width: 94% !important;
+    max-width: 94% !important;
     height: auto !important;
     object-fit: contain !important;
   }
 
   #seating .section-intro,
   section:has(.seamless-lockup--narrow) .section-intro {
-    margin: 0 auto !important;
+    margin: 6px auto 0 !important;
     font-size: 0.92rem !important;
     line-height: 1.3 !important;
     position: relative !important;
