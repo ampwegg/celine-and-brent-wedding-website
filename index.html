@@ -1304,36 +1304,37 @@ footer .back-to-top{
     flex-direction: column !important;
     justify-content: center !important;
   }
-    /* 6. HOME (HERO + COUNTDOWN): Make B&C Monogram + Date >50% of view & compact the timer below */
+  /* 6. HOME (HERO + COUNTDOWN): Crisp Monogram anchored 2 spaces from top + 2 spaces below C tip */
   #home > .wrap {
-    justify-content: space-between !important;
-    padding: 4px 0 6px !important;
+    justify-content: flex-start !important;
+    padding: 2rem 0 8px !important;
   }
 
   #home .hero-compact {
-    flex: 1 1 54% !important;
+    flex: 0 0 auto !important;
     width: 100% !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    justify-content: center !important;
-    gap: 10px !important;
+    justify-content: flex-start !important;
+    gap: 2rem !important;
     margin: 0 auto !important;
   }
 
   #home .hero-monogram-img {
-    width: auto !important;
-    height: clamp(190px, 34svh, 290px) !important;
-    max-width: 78vw !important;
+    width: min(175px, 44vw) !important;
+    height: auto !important;
+    max-height: none !important;
     object-fit: contain !important;
     margin: 0 auto !important;
   }
 
   #home .hero-date {
-    font-size: clamp(1.12rem, 4.4vw, 1.4rem) !important;
+    font-size: clamp(1.08rem, 4.2vw, 1.32rem) !important;
     letter-spacing: .38em !important;
     column-gap: .38em !important;
     font-weight: 600 !important;
+    margin: 0 auto !important;
   }
 
   #home .hero-date .date-center,
@@ -1343,7 +1344,7 @@ footer .back-to-top{
 
   #home .moon-divider {
     width: min(260px, 66vw) !important;
-    margin: 6px auto 8px !important;
+    margin: auto auto 10px !important;
     flex-shrink: 0 !important;
   }
 
