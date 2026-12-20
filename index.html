@@ -1295,6 +1295,24 @@ footer .back-to-top{
     line-height: 1.3 !important;
     flex-shrink: 0 !important;
   }
+    /* 5. RSVP OVERRIDE: Match global full-screen buffer so Invitation Preview never peeks in */
+  #rsvp {
+    min-height: calc(100lvh - var(--nav-height, 54px) + 90px) !important;
+    padding: 14px 0 calc(100lvh - 100svh + 96px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  #rsvp .rsvp-wrap {
+    min-height: calc(100svh - var(--nav-height, 54px) - 32px) !important;
+    max-height: calc(100svh - var(--nav-height, 54px) - 24px) !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 1.25rem !important;
+  }
 }
 </style>
 
