@@ -1295,16 +1295,22 @@ footer .back-to-top{
     line-height: 1.3 !important;
     flex-shrink: 0 !important;
   }
-      /* 5. RSVP & ENTOURAGE OVERRIDE: Match global full-screen buffer so the next section never peeks in */
+  /* 5. ALL SECTION ID OVERRIDES: Outrank earlier ID rules so NO next section ever peeks in at the bottom */
+  #details,
+  #timeline,
+  #dress,
+  #entourage,
+  #seating,
+  #reminders,
   #rsvp,
-  #entourage {
-    min-height: calc(100lvh - var(--nav-height, 54px) + 90px) !important;
-    padding: 14px 0 calc(100lvh - 100svh + 96px) !important;
+  #invitation,
+  #save-the-date {
+    min-height: calc(100lvh - var(--nav-height, 54px) + 110px) !important;
+    padding: 14px 0 calc(100lvh - 100svh + 116px) !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
   }
-
   #rsvp .rsvp-wrap,
   #entourage > .wrap {
     min-height: calc(100svh - var(--nav-height, 54px) - 32px) !important;
