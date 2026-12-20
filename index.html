@@ -1244,22 +1244,22 @@ footer .back-to-top{
 
 <style id="universal-mobile-viewport-lock">
 @media (max-width: 900px) {
-  /* 1. GLOBAL OUTER FRAME: Covers full glass screen (including behind floating URL bars) on all phones */
+  /* 1. GLOBAL OUTER FRAME: Extends well past Safari's bottom URL bar so the next section never peeks in */
   section,
   footer {
-    min-height: calc(100lvh - var(--nav-height, 54px) + 24px) !important;
-    padding: 14px 0 calc(100lvh - 100svh + 28px) !important;
+    min-height: calc(100lvh - var(--nav-height, 54px) + 90px) !important;
+    padding: 14px 0 calc(100lvh - 100svh + 96px) !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
     box-sizing: border-box !important;
   }
 
-  /* 2. GLOBAL INNER CONTENT: Keeps text & graphics strictly inside the visible screen above the bottom bar */
+  /* 2. GLOBAL INNER CONTENT: Keeps title, graphic & caption cleanly visible ABOVE the floating bottom bar */
   section > .wrap {
     width: 94% !important;
-    min-height: calc(100svh - var(--nav-height, 54px) - 28px) !important;
-    max-height: calc(100svh - var(--nav-height, 54px) - 20px) !important;
+    min-height: calc(100svh - var(--nav-height, 54px) - 32px) !important;
+    max-height: calc(100svh - var(--nav-height, 54px) - 24px) !important;
     margin: 0 auto !important;
     display: flex !important;
     flex-direction: column !important;
@@ -1281,7 +1281,7 @@ footer .back-to-top{
 
   .timeline-lockup img,
   .seamless-lockup img {
-    max-height: calc(100svh - var(--nav-height, 54px) - 110px) !important;
+    max-height: calc(100svh - var(--nav-height, 54px) - 114px) !important;
     width: auto !important;
     max-width: 96% !important;
     height: auto !important;
