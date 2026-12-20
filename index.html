@@ -1304,6 +1304,98 @@ footer .back-to-top{
     flex-direction: column !important;
     justify-content: center !important;
   }
+    /* 6. HOME (HERO + COUNTDOWN): Make B&C Monogram + Date >50% of view & compact the timer below */
+  #home > .wrap {
+    justify-content: space-between !important;
+    padding: 4px 0 6px !important;
+  }
+
+  #home .hero-compact {
+    flex: 1 1 54% !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    margin: 0 auto !important;
+  }
+
+  #home .hero-monogram-img {
+    width: auto !important;
+    height: clamp(190px, 34svh, 290px) !important;
+    max-width: 78vw !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+  }
+
+  #home .hero-date {
+    font-size: clamp(1.12rem, 4.4vw, 1.4rem) !important;
+    letter-spacing: .38em !important;
+    column-gap: .38em !important;
+    font-weight: 600 !important;
+  }
+
+  #home .hero-date .date-center,
+  #home .hero-date .date-right {
+    padding-left: .38em !important;
+  }
+
+  #home .moon-divider {
+    width: min(260px, 66vw) !important;
+    margin: 6px auto 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  #home .section-title {
+    font-size: clamp(26px, 6.4vw, 34px) !important;
+    margin: 0 0 2px !important;
+    line-height: 1.05 !important;
+  }
+
+  #home .section-intro {
+    font-size: 0.78rem !important;
+    margin: 0 auto 6px !important;
+    line-height: 1.2 !important;
+  }
+
+  #home .timer {
+    gap: 8px 14px !important;
+    margin: 4px auto 6px !important;
+  }
+
+  #home .unit {
+    min-width: 50px !important;
+  }
+
+  #home .num {
+    font-size: clamp(24px, 6vw, 32px) !important;
+    line-height: 1 !important;
+  }
+
+  #home .unit span:last-child {
+    font-size: 0.56rem !important;
+    letter-spacing: .14em !important;
+  }
+
+  #home .eyebrow {
+    font-size: 0.58rem !important;
+    letter-spacing: .12em !important;
+    line-height: 1.25 !important;
+    margin: 2px auto !important;
+  }
+
+  #home .audio-btn {
+    margin-top: 8px !important;
+    padding: 5px 16px !important;
+    font-size: 0.62rem !important;
+  }
+
+  #home .audio-hint {
+    font-size: 0.72rem !important;
+    margin-top: 3px !important;
+  }
+
   #rsvp .rsvp-wrap,
   #entourage > .wrap {
     min-height: calc(100svh - var(--nav-height, 54px) - 32px) !important;
@@ -1323,7 +1415,7 @@ footer .back-to-top{
 
 <nav>
   <div class="navinner" id="navInner">
-    <a href="#countdown">Countdown</a>
+    <a href="#home">Home</a>
     <a href="#details">Details</a>
     <a href="#timeline">Timeline</a>
     <a href="#dress">Dress Code</a>
@@ -1338,7 +1430,7 @@ footer .back-to-top{
 </nav>
 
 <main>
-  <section class="countdown" id="countdown">
+  <section class="countdown" id="home">
     <div class="wrap">
       <div class="hero-compact" aria-label="B &amp; C — 01 . 23 . 2027">
         <img class="hero-monogram-img" src="bc-monogram.png" alt="B and C monogram">
@@ -1639,7 +1731,7 @@ footer .back-to-top{
     <p class="footer-date">01 · 23 · 2027</p>
   </div>
 
-  <a href="#countdown" class="back-to-top">Back to top &#8593;</a>
+  <a href="#home" class="back-to-top">Back to top &#8593;</a>
 </footer>
 
 <script>
