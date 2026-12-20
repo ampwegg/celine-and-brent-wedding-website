@@ -1135,7 +1135,24 @@ footer .back-to-top{
     margin-top: 0 !important;
     margin-bottom: 4px !important;
   }
+/* Force both RSVP paragraphs to match Gentle Reminders font size */
+#rsvp .rsvp-wrap .rsvp-lead,
+#rsvp .rsvp-wrap .form-note {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 0.98rem !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  letter-spacing: .04em !important;
+  color: var(--gold-dark) !important;
+}
 
+@media (max-width: 900px) {
+  #rsvp .rsvp-wrap .rsvp-lead,
+  #rsvp .rsvp-wrap .form-note {
+    font-size: clamp(0.76rem, 3.05vw, 0.88rem) !important;
+    line-height: 1.38 !important;
+  }
+}
 </style>
 </head>
 
